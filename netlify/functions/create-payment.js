@@ -16,6 +16,8 @@ exports.handler = async (event) => {
       payment_method_types: ['card', 'klarna'],
       mode: 'payment',
       customer_email: email,
+      // Accord du client (CGV, début immédiat, renonciation à la rétractation) : preuve gardée avec le paiement
+      metadata: { accord_cgv: commande && commande.accord_cgv === 'Oui' ? `Oui, le ${new Date().toISOString()}` : 'Non' },
       line_items: [
         {
           price_data: {
