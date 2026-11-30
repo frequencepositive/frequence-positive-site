@@ -3,6 +3,21 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxs-2ucxLHS3JZlDrEg3V9GoctPvw1ff0qqsjdTgB57MpsiPVwAgqPbZZW4lTqqhXSmFw/exec';
 const NEWSLETTER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzEP480vDzHSnWViji1hiEHnvVfK7X0kcfQ8xJPzFn9jaXMmVR_lICRnz3JKIbEl0_kvQ/exec';
 
+// Prix acceptés, en centimes (30/11/2026) : la page envoie un montant, le serveur refuse tout ce qui n'est pas un vrai prix.
+// À METTRE À JOUR ICI quand un prix change sur une page de commande, sinon la commande est refusée.
+const PRIX = {
+  'Votre séance': [4990, 3990],                  // la-seance ; ambassadeur et guide
+  'Le programme trois séances': [11900, 9990],   // le-programme ; ambassadeur
+};
+const EXPRESS = 790;
+
+function prixValide(amount, commande) {
+  const offre = commande && (commande.offre && commande.offre !== '—' ? commande.offre : commande.duree);
+  const prix = Object.prototype.hasOwnProperty.call(PRIX, offre) ? PRIX[offre] : [];
+  const supplement = commande && commande.delai === 'express' ? EXPRESS : 0;
+  return Number.isInteger(amount) && prix.some((x) => x + supplement === amount);
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -10,6 +25,12 @@ exports.handler = async (event) => {
 
   try {
     const { amount, email, prenom, nom, description, commande } = JSON.parse(event.body);
+
+    if (!prixValide(amount, commande)) {
+      console.error('Prix refusé', amount, commande && commande.offre, commande && commande.duree, commande && commande.delai);
+      return { statusCode: 400, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'Prix incorrect' }) };
+    }
+    commande.prix_total = (amount / 100).toFixed(2) + ' €';   // le vrai montant, pas le texte envoyé par la page
 
     // 1. Créer la Stripe Checkout Session
     const session = await stripe.checkout.sessions.create({
