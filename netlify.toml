@@ -24,6 +24,13 @@
   status = 301
   force = true
 
+# QR code « application » du livre 1 (imprimé : ne jamais supprimer, changer seulement « to »)
+[[redirects]]
+  from = "/livre/application"
+  to = "https://play.google.com/store/apps/details?id=fr.frequencepositive.appli"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/commander"
   to = "/commander.html"
