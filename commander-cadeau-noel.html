@@ -1756,12 +1756,15 @@ async function submitForm() {
   const g = document.getElementById('choix-cadeau'); if (g) selectPourQui(g, 'Cadeau pour un proche 🎁', true);
   const o = document.getElementById('offre-seance'); if (o) o.click();
   const paris = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
-  const finNormal = new Date(2026, 11, 15, 0, 0), finExpress = new Date(2026, 11, 21, 0, 0);
+  // Denis, 03/12/2026 : du 15 au 22 décembre, livraison express OFFERTE (on choisit « standard ») ; commande avant le mercredi 23
+  const finNormal = new Date(2026, 11, 15, 0, 0), finExpress = new Date(2026, 11, 23, 0, 0);
   if (paris >= finExpress) {
     document.querySelector('.container').innerHTML = '<div style="text-align:center;padding:60px 20px"><h2>L\'offre de Noël est terminée</h2><p style="margin:14px 0 24px">Merci à toutes les personnes qui ont offert une séance. Vous pouvez toujours créer ou offrir une séance au tarif habituel.</p><a href="la-seance.html#step-1" style="display:inline-block;background:#7B4A3A;color:#fff;padding:14px 28px;border-radius:50px;text-decoration:none">Créer une séance</a></div>';
   } else if (paris >= finNormal) {
-    const s = document.querySelector("[onclick=\"selectDelai(this, 'standard')\"]");
-    if (s) { s.style.display = 'none'; const p = document.createElement('p'); p.style.cssText = 'font-size:13px;color:#7B4A3A;margin:6px 0 0'; p.textContent = 'Pour être prête à Noël, la séance part maintenant en livraison express (jusqu\'au dimanche 20 décembre).'; s.parentNode.appendChild(p); }
+    const s = document.querySelector("[onclick=\"selectDelai(this, 'standard')\"]"), x = document.querySelector("[onclick=\"selectDelai(this, 'express')\"]");
+    if (x) x.style.display = 'none';
+    if (s) { s.click(); const p = document.createElement('p'); p.style.cssText = 'font-size:14px;font-weight:700;color:#c2362f;margin:8px 0 0'; p.textContent = '🎁 Livraison express offerte : choisissez la livraison standard, votre séance sera prête pour Noël (commande avant le mercredi 23 décembre).'; s.parentNode.appendChild(p); }
+    const b = document.getElementById('bandeau-mention-ref'); if (b) b.textContent = '🎁 Livraison express offerte · commandez avant le mercredi 23 décembre';
   }
 })();
 </script>
