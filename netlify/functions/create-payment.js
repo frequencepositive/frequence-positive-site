@@ -24,7 +24,9 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { amount, email, prenom, nom, description, commande, moyen } = JSON.parse(event.body);
+    const { amount, email, prenom, nom, description, commande, moyen, retour } = JSON.parse(event.body);
+    // « Retour » depuis Stripe : la page de commande d'où l'on vient (sa dernière étape), sinon l'accueil (Denis, 03/12/2026)
+    const pageRetour = typeof retour === 'string' && /^\/[a-z0-9-]+\.html\?reprise=1$/.test(retour) ? retour : '/';
 
     if (!prixValide(amount, commande)) {
       console.error('Prix refusé', amount, commande && commande.offre, commande && commande.duree, commande && commande.delai);
@@ -54,7 +56,7 @@ exports.handler = async (event) => {
         },
       ],
       success_url: `${process.env.URL}/confirmation.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.URL}/`,
+      cancel_url: `${process.env.URL}${pageRetour}`,
     });
 
     // 2. Envoyer au Google Sheet

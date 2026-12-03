@@ -1682,6 +1682,7 @@ async function submitForm() {
       body: JSON.stringify({
         amount: montant,
         moyen: state.moyen === 'klarna' ? 'klarna' : 'carte',
+        retour: '/commander-cadeau-noel.html?reprise=1',
         email: email1,
         prenom: prenom,
         nom: nom,
@@ -1718,6 +1719,7 @@ async function submitForm() {
     const data = await response.json();
 
     if (data.url) {
+      garderCommande();
       window.location.href = data.url;
     } else {
       alert('Une erreur est survenue. Veuillez réessayer.');
@@ -1761,6 +1763,44 @@ async function submitForm() {
     if (s) { s.style.display = 'none'; const p = document.createElement('p'); p.style.cssText = 'font-size:13px;color:#7B4A3A;margin:6px 0 0'; p.textContent = 'Pour être prête à Noël, la séance part maintenant en livraison express (jusqu\'au dimanche 20 décembre).'; s.parentNode.appendChild(p); }
   }
 })();
+</script>
+<script>
+// Garder la commande avant d'aller sur Stripe, et la retrouver en revenant (bouton « retour » de Stripe ou du navigateur)
+const CLE_COMMANDE = 'fp-noel-commande';
+function garderCommande() {
+  try {
+    const champs = {};
+    document.querySelectorAll('input[id], textarea[id]').forEach((e) => {
+      if (e.type === 'file') return;
+      champs[e.id] = (e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value;
+    });
+    const choix = [...document.querySelectorAll('.radio-option, .domain-chip')].map((e, i) => e.classList.contains('selected') ? i : -1).filter((i) => i >= 0);
+    const visibles = [...document.querySelectorAll('.sub-question')].map((e, i) => e.classList.contains('hidden') ? -1 : i).filter((i) => i >= 0);
+    sessionStorage.setItem(CLE_COMMANDE, JSON.stringify({ state, champs, choix, visibles, photoUrl: typeof photoUrl === 'string' ? photoUrl : '' }));
+  } catch (e) {}
+}
+function reprendreCommande() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(CLE_COMMANDE) || 'null'); } catch (e) {}
+  if (!d) return false;
+  Object.assign(state, d.state || {});
+  Object.entries(d.champs || {}).forEach(([id, v]) => { const e = document.getElementById(id); if (!e) return; if (typeof v === 'boolean') e.checked = v; else e.value = v; });
+  const opts = [...document.querySelectorAll('.radio-option, .domain-chip')];
+  opts.forEach((e) => e.classList.remove('selected'));
+  (d.choix || []).forEach((i) => opts[i] && opts[i].classList.add('selected'));
+  const subs = [...document.querySelectorAll('.sub-question')];
+  subs.forEach((e, i) => e.classList.toggle('hidden', !(d.visibles || []).includes(i)));
+  if (state.pour_qui) { const g = document.getElementById('choix-cadeau'); if (g) selectPourQui(g, state.pour_qui, true); }
+  if (state.mode_cadeau === 'direct') document.getElementById('champs-direct').style.display = '';
+  if (d.photoUrl) { try { photoUrl = d.photoUrl; } catch (e) {} }
+  calcTotal(); updateRecap(); showStep(4);
+  return true;
+}
+window.addEventListener('pageshow', (ev) => {
+  const revient = new URLSearchParams(location.search).has('reprise') || ev.persisted ||
+    (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+  if (revient) reprendreCommande();
+});
 </script>
 </body>
 </html>
