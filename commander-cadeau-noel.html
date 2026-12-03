@@ -778,7 +778,7 @@ body{background:var(--creme)!important}
   </div>
   <div class="hero-tag" style="animation: fadeUp 0.8s ease both;">🎄 Un cadeau de Noël</div>
   <h1 style="animation: fadeUp 0.8s ease 0.1s both;">Offrez une séance d'affirmations,<br><em>écrite pour quelqu'un que vous aimez.</em></h1>
-  <p class="hero-sub" style="animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 0;">Son prénom, ce que la personne traverse, des mots choisis pour elle, avec la voix de Max ou de Sandra.</p><p class="noel-guirlande">❄ 🎄 ❄</p><div id="exemple-cadeau" style="max-width:440px;margin:26px auto 0;background:#1b4636;border:2px solid #d4a54a;border-radius:18px;padding:20px 16px 18px"><p style="margin:0 0 14px;color:#f3d28a;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase">🎁 Le cadeau, tel qu'elle ou il le reçoit</p><a href="/emails/noel-exemple-cadeau.jpg" target="_blank" rel="noopener"><img src="/emails/noel-exemple-cadeau.jpg" alt="Exemple du mail cadeau : « Claire, un cadeau vous attend », de la part de Maman, avec son petit mot et le bouton Ouvrir mon cadeau" style="display:block;width:100%;max-width:330px;margin:0 auto;border-radius:12px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)"></a><p style="margin:14px auto 0;color:#e9dccb;font-family:Arial,sans-serif;font-size:13px;line-height:1.55">Exemple : avec son prénom, votre nom et votre petit mot. Que vous l'offriez vous-même ou que nous l'envoyions le 25 décembre. Touchez l'image pour l'agrandir.</p></div>
+  <p class="hero-sub" style="animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 0;">Son prénom, ce que la personne traverse, des mots choisis pour elle, avec la voix de Max ou de Sandra.</p><p class="noel-guirlande">❄ 🎄 ❄</p><div id="exemple-cadeau" style="max-width:560px;margin:26px auto 0;background:#1b4636;border:2px solid #d4a54a;border-radius:18px;padding:20px 16px 18px"><p style="margin:0 0 14px;color:#f3d28a;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase">🎁 Le cadeau, tel qu'elle ou il le reçoit</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><figure style="margin:0;flex:1 1 180px;max-width:250px"><figcaption style="color:#fff;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;margin-bottom:8px">Sans photo</figcaption><a href="/emails/noel-exemple-sans.jpg" target="_blank" rel="noopener"><img src="/emails/noel-exemple-sans.jpg" alt="Exemple du mail cadeau sans photo : « Claire, un cadeau vous attend », de la part de Julie, avec son petit mot" style="display:block;width:100%;border-radius:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)"></a></figure><figure style="margin:0;flex:1 1 180px;max-width:250px"><figcaption style="color:#fff;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;margin-bottom:8px">Avec votre photo, si vous le souhaitez</figcaption><a href="/emails/noel-exemple-avec.jpg" target="_blank" rel="noopener"><img src="/emails/noel-exemple-avec.jpg" alt="Exemple du mail cadeau avec une photo de Julie qui fait coucou, en polaroïd, au-dessus de son petit mot" style="display:block;width:100%;border-radius:10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)"></a></figure></div><p style="margin:14px auto 0;color:#e9dccb;font-family:Arial,sans-serif;font-size:13px;line-height:1.55">Avec son prénom, votre nom et votre petit mot. La photo est facultative : le cadeau est tout aussi beau sans. Touchez une image pour l'agrandir.</p></div>
   <div style="max-width:400px; margin: 40px auto 0; animation: fadeUp 0.8s ease 0.3s both;">
     <div class="progress-bar-wrap">
       <div class="progress-bar" id="progress" style="width: 25%"></div>
@@ -878,6 +878,16 @@ body{background:var(--creme)!important}
         <label for="de_la_part_de" style="display:block">De la part de (votre prénom, tel qu'il ou elle le connaît)</label>
         <input type="text" class="text-input" id="de_la_part_de" placeholder="Ex : Maman, Julien, Tata Sophie…" maxlength="60">
         <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0;line-height:1.55;">Nous ne lui écrivons qu'une fois, le 25 décembre au matin, pour lui remettre votre cadeau. Son adresse ne sert à rien d'autre.</p>
+        <div style="margin-top:16px;padding:14px;border:1px dashed #d4a54a;border-radius:14px;background:#fffdf7">
+          <label for="photo_cadeau" style="display:block;margin:0 0 4px">📷 Ajouter une photo de vous (facultatif)</label>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;line-height:1.55;">Elle apparaîtra dans son mail, comme une photo polaroïd au-dessus de votre petit mot. Vous pouvez la prendre tout de suite avec votre téléphone.</p>
+          <input type="file" id="photo_cadeau" accept="image/*" style="font-size:14px">
+          <div id="photo-apercu" style="display:none;margin-top:12px;align-items:center;gap:12px">
+            <img id="photo-mini" alt="Votre photo" style="width:84px;height:84px;object-fit:cover;border-radius:8px;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)">
+            <button type="button" id="photo-retirer" style="background:none;border:1px solid rgba(27,70,54,.35);color:#1b4636;border-radius:20px;padding:6px 14px;cursor:pointer">Retirer la photo</button>
+          </div>
+          <label id="photo-accord-wrap" style="display:none;align-items:flex-start;gap:10px;margin-top:12px;font-size:13px;line-height:1.5;cursor:pointer"><input type="checkbox" id="photo_accord" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#1b4636"><span>J'accepte que cette photo soit ajoutée à mon cadeau. Elle est gardée seulement pour cet envoi, puis effacée le 31 décembre.</span></label>
+        </div>
       </div>
       <label for="message_cadeau" style="margin-top:0;display:block;">Votre petit mot (facultatif)</label>
       <textarea class="text-input" id="message_cadeau" rows="4" maxlength="800" placeholder="Ex : Joyeux Noël ✦ J'ai pensé à toi en choisissant ces mots. Je t'embrasse fort." oninput="state.message_cadeau = this.value"></textarea>
@@ -1473,6 +1483,49 @@ function calcTotal() {
 }
 
 // Noël : comment offrir (moi = page cadeau à l'acheteur ; direct = envoi le 25/12 au destinataire, de sa part)
+// Photo facultative : réduite à 900 px sur le téléphone (JPEG), envoyée au relais fp-sons juste avant le paiement
+const RELAIS_PHOTO = 'https://fp-sons.frequence-positive.workers.dev/photo-cadeau';
+let photoBlob = null, photoUrl = '';
+function reduirePhoto(fichier) {
+  return new Promise((ok, ko) => {
+    const im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob((b) => b ? ok(b) : ko(new Error('photo')), 'image/jpeg', 0.85);
+    };
+    im.onerror = () => ko(new Error('photo'));
+    im.src = URL.createObjectURL(fichier);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const champ = document.getElementById('photo_cadeau');
+  if (!champ) return;
+  champ.addEventListener('change', async () => {
+    const f = champ.files && champ.files[0]; photoBlob = null; photoUrl = '';
+    if (!f) return;
+    try { photoBlob = await reduirePhoto(f); } catch (e) { alert("Cette photo ne peut pas être lue. Essayez-en une autre."); champ.value = ''; return; }
+    document.getElementById('photo-mini').src = URL.createObjectURL(photoBlob);
+    document.getElementById('photo-apercu').style.display = 'flex';
+    document.getElementById('photo-accord-wrap').style.display = 'flex';
+  });
+  document.getElementById('photo-retirer').addEventListener('click', () => {
+    photoBlob = null; photoUrl = ''; champ.value = '';
+    document.getElementById('photo-apercu').style.display = 'none';
+    document.getElementById('photo-accord-wrap').style.display = 'none';
+    document.getElementById('photo_accord').checked = false;
+  });
+});
+async function envoyerPhoto() {
+  if (!photoBlob || state.mode_cadeau !== 'direct' || photoUrl) return true;
+  if (!document.getElementById('photo_accord').checked) { alert("Pour ajouter votre photo au cadeau, cochez la case sous la photo (ou retirez-la)."); return false; }
+  try {
+    const r = await fetch(RELAIS_PHOTO, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: photoBlob });
+    const d = await r.json(); if (!r.ok || !d.url) throw new Error('envoi');
+    photoUrl = d.url; return true;
+  } catch (e) { alert("La photo n'a pas pu être envoyée. Réessayez, ou retirez-la pour continuer sans."); return false; }
+}
 function choisirMode(el, mode) {
   select(el, 'mode_cadeau', mode);
   document.getElementById('champs-direct').style.display = mode === 'direct' ? '' : 'none';
@@ -1639,6 +1692,7 @@ async function submitForm() {
     return;
   }
 
+  if (!(await envoyerPhoto())) return;
   calcTotal();
   const montant = Math.round(state.prix_total * 100); // en centimes pour Stripe
   const isProgramme = state.offre === 'Le programme trois séances';
@@ -1680,7 +1734,8 @@ async function submitForm() {
           tarif_special: 'Prix spécial de Noël — 39,90 € au lieu de 49,90 €',
           mode_cadeau: state.mode_cadeau === 'direct' ? 'Envoi le 25/12 au destinataire, de sa part' : 'Je la reçois et je l\'offre moi-même',
           email_destinataire: state.mode_cadeau === 'direct' ? document.getElementById('email_destinataire').value.trim() : '—',
-          de_la_part_de: state.mode_cadeau === 'direct' ? document.getElementById('de_la_part_de').value.trim() : '—'
+          de_la_part_de: state.mode_cadeau === 'direct' ? document.getElementById('de_la_part_de').value.trim() : '—',
+          photo_cadeau: photoUrl || '—'
         }
       })
     });

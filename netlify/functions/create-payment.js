@@ -136,6 +136,7 @@ exports.handler = async (event) => {
         `Envoi le 25/12 à : ${commande.email_destinataire || '—'}`,
         `De la part de : ${commande.de_la_part_de || '—'}`,
         `Petit mot : ${commande.message_cadeau || '—'}`,
+        `Photo : ${commande.photo_cadeau || '—'}`,
         `Tarif : ${commande.tarif_special || 'normal'}`,
         ``,
         `💬 MESSAGE DU CLIENT`,
