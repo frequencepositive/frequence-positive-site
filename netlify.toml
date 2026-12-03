@@ -41,3 +41,11 @@
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
+
+# Liens suivis (Denis, 03/12/2026) : frequence-positive.fr/l/<lien> passe par le relais fp-sons, qui compte le clic
+# (Agent OS › Liens et clics FP) puis renvoie vers la bonne page. Ne pas retirer : des mails et vidéos utilisent ces liens.
+[[redirects]]
+  from = "/l/*"
+  to = "https://fp-sons.frequence-positive.workers.dev/l/:splat"
+  status = 200
+  force = true
