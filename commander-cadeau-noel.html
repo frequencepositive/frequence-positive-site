@@ -917,11 +917,11 @@ body{background:var(--creme)!important}
   <div class="step" id="step-2">
     <div class="section-header">
       <div class="section-tag">Étape 2 sur 4</div>
-      <h2>Préparons votre séance</h2>
+      <h2>Préparons sa séance</h2>
     </div>
 
     <div class="field">
-      <label>Qui portera votre message ? Choisissez le guide avec lequel vous vous sentez le plus en harmonie.</label>
+      <label>Quelle voix pour sa séance ? Choisissez celle qui lui irait le mieux.</label>
       <div class="radio-group">
         <label class="radio-option" onclick="select(this, 'guide', 'Max')">
           <input type="radio" name="guide" value="Max">
@@ -954,7 +954,7 @@ body{background:var(--creme)!important}
 
     <!-- Thématique -->
     <div class="field" style="margin-top: 28px;">
-      <label>Votre thématique :</label>
+      <label>Le thème de sa séance :</label>
       <div id="approche-guide">
       <div class="domain-grid" id="domain-grid" style="margin-top: 12px;">
           <div class="domain-chip" onclick="selectDomain(this, 'Confiance en soi et Estime')">💪 Confiance & Estime</div>
@@ -967,13 +967,13 @@ body{background:var(--creme)!important}
           <div class="domain-chip" onclick="selectDomain(this, 'Mémoire et Capacités cognitives')">🧠 Mémoire & Cognition</div>
           <div class="domain-chip" onclick="selectDomain(this, 'Relation au Corps & Habitudes')">🏃 Corps & Habitudes</div>
           <div class="domain-chip" onclick="selectDomain(this, 'Spiritualité & Connexion Moderne')">✨ Spiritualité</div>
-          <div class="domain-chip domain-chip-featured" onclick="selectDomainEcriture(this)">Je préfère écrire mes affirmations moi-même ✦</div>
+          <div class="domain-chip domain-chip-featured" onclick="selectDomainEcriture(this)">Je préfère écrire ses affirmations moi-même ✦</div>
         </div>
       </div>
 
       <!-- Sub-options par domaine -->
       <div id="sub-confiance" class="sub-question hidden">
-        <label>Précisez votre besoin pour la Confiance et l'Estime</label>
+        <label>Précisez son besoin pour la Confiance et l'Estime</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Aisance sociale')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Aisance sociale</div><div class="radio-desc">Oser prendre la parole, s'exprimer librement en groupe et dépasser la peur du jugement.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Limites et Affirmation')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Limites et Affirmation</div><div class="radio-desc">Apprendre à dire "non" sans culpabilité et respecter ses propres besoins.</div></div></label>
@@ -981,66 +981,66 @@ body{background:var(--creme)!important}
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Force intérieure')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Force intérieure</div><div class="radio-desc">Se sentir capable de surmonter les défis et de rebondir après un échec.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Anxiété Sociale')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Anxiété Sociale</div><div class="radio-desc">Se sentir en sécurité et à l'aise au milieu des autres.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Pardon de Soi')"><div class="radio-letter" style="font-size:10px">F</div><div class="radio-content"><div class="radio-title">Pardon de Soi</div><div class="radio-desc">Libérer la culpabilité liée aux erreurs passées pour avancer léger.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Confiance')"><div class="radio-letter" style="font-size:10px">G</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Confiance" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Confiance')"><div class="radio-letter" style="font-size:10px">G</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Confiance" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-amour" class="sub-question hidden">
-        <label>Précisez votre besoin en Amour et Relations harmonieuses</label>
+        <label>Précisez son besoin en Amour et Relations harmonieuses</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Rencontre amoureuse')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Rencontre amoureuse</div><div class="radio-desc">Cultiver l'ouverture émotionnelle dans le contexte des relations amoureuses.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Harmonie de couple')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Harmonie de couple</div><div class="radio-desc">Renforcer la complicité, la communication et la confiance mutuelle.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Amour de soi')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Amour de soi</div><div class="radio-desc">Cultiver sa propre valeur comme base de toutes les autres relations.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Cercle social et Familial')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Cercle social et Familial</div><div class="radio-desc">Créer des liens authentiques, bienveillants et apaisés avec son entourage.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Amour')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Amour" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Amour')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Amour" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-pro" class="sub-question hidden">
-        <label>Précisez votre besoin — Domaine Professionnel & Performance</label>
+        <label>Précisez son besoin — Domaine Professionnel & Performance</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Leadership & Charisme')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Leadership & Charisme</div><div class="radio-desc">Développer une aura de confiance pour diriger ou influencer positivement.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Focus & Productivité')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Focus & Productivité</div><div class="radio-desc">Un thème pour accompagner la concentration et la gestion de la procrastination au quotidien.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Opportunités & Carrière')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Opportunités & Carrière</div><div class="radio-desc">Attirer des projets passionnants et favoriser l'évolution professionnelle.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Aisance à l\'Oral')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Aisance à l'Oral</div><div class="radio-desc">Idéal avant une conférence, une réunion importante ou un examen.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Syndrome de l\'Imposteur')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Syndrome de l'Imposteur</div><div class="radio-desc">Oser prendre sa place et reconnaître ses compétences.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Pro')"><div class="radio-letter" style="font-size:10px">F</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Pro" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Pro')"><div class="radio-letter" style="font-size:10px">F</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Pro" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-sante" class="sub-question hidden">
-        <label>Précisez votre besoin — Santé et Vitalité</label>
+        <label>Précisez son besoin — Santé et Vitalité</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Énergie matinale')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Énergie matinale</div><div class="radio-desc">Se réveiller avec dynamisme et vitalité pour bien commencer la journée.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Régénération et Vitalité')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Régénération et Vitalité</div><div class="radio-desc">Soutenir les processus naturels de récupération et de bien-être du corps.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Alimentation consciente')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Alimentation consciente</div><div class="radio-desc">Développer une relation saine et intuitive avec la nourriture.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Santé')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Santé" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Santé')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Santé" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-abondance" class="sub-question hidden">
-        <label>Précisez votre besoin — Abondance et Réussite financière</label>
+        <label>Précisez son besoin — Abondance et Réussite financière</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Libération des blocages financiers')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Libération des blocages</div><div class="radio-desc">Nettoyer les croyances limitantes liées au mérite et à l'argent.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Mindset de Prospérité')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Mindset de Prospérité</div><div class="radio-desc">Développer une mentalité de croissance et de gratitude pour les richesses déjà présentes.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Audace et Entrepreneuriat')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Audace et Entrepreneuriat</div><div class="radio-desc">Cultiver l'esprit d'initiative et la confiance nécessaire pour investir ou créer.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Abondance')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Abondance" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Abondance')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Abondance" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-sommeil" class="sub-question hidden">
-        <label>Précisez votre besoin — Sommeil profond et Sérénité</label>
+        <label>Précisez son besoin — Sommeil profond et Sérénité</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Endormissement rapide')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Endormissement rapide</div><div class="radio-desc">Calmer le flux des pensées pour glisser doucement vers le sommeil.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Nuits réparatrices')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Nuits réparatrices</div><div class="radio-desc">Favoriser un sommeil ininterrompu et un repos véritablement régénérant.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Paix mentale')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Paix mentale</div><div class="radio-desc">Se libérer du stress quotidien et de l'anxiété pour retrouver un calme immédiat.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Lâcher-prise')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Lâcher-prise</div><div class="radio-desc">Se détacher des événements de la journée pour vivre pleinement l'instant présent.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Sommeil')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Sommeil" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Sommeil')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Sommeil" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-reconstruction" class="sub-question hidden">
-        <label>Précisez votre besoin — Reconstruction</label>
+        <label>Précisez son besoin — Reconstruction</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Après une Rupture')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Après une Rupture</div><div class="radio-desc">Se reconstruire, retrouver son autonomie affective et s'ouvrir à nouveau.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Deuil et Transition')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Deuil et Transition</div><div class="radio-desc">Accompagner doucement le processus de changement après une perte.</div></div></label>
@@ -1052,7 +1052,7 @@ body{background:var(--creme)!important}
       </div>
 
       <div id="sub-memoire" class="sub-question hidden">
-        <label>Précisez votre besoin — Mémoire et Capacités cognitives</label>
+        <label>Précisez son besoin — Mémoire et Capacités cognitives</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Concentration et Focus')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Concentration et Focus</div><div class="radio-desc">Améliorer la capacité à rester attentif et à éliminer les distractions.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Apprentissage rapide')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Apprentissage rapide</div><div class="radio-desc">Optimiser l'assimilation de nouvelles informations ou compétences.</div></div></label>
@@ -1061,24 +1061,24 @@ body{background:var(--creme)!important}
       </div>
 
       <div id="sub-corps" class="sub-question hidden">
-        <label>Précisez votre besoin — Relation au Corps & Habitudes</label>
+        <label>Précisez son besoin — Relation au Corps & Habitudes</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Image Corporelle (Body Love)')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Image Corporelle (Body Love)</div><div class="radio-desc">Faire la paix avec son miroir et cultiver la gratitude envers son corps.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Motivation Sportive')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Motivation Sportive</div><div class="radio-desc">Programmer le plaisir du mouvement et de l'effort physique.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Libération des Addictions')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Libération des Addictions</div><div class="radio-desc">Soutenir l'arrêt du tabac, du sucre ou des écrans (en complément d'un suivi adapté).</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Maternité / Paternité Sereine')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Maternité / Paternité Sereine</div><div class="radio-desc">Pour les futurs ou nouveaux parents qui ont besoin de calme et de confiance.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Corps')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Corps" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Corps')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Corps" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
 
       <div id="sub-spiritualite" class="sub-question hidden">
-        <label>Précisez votre besoin — Spiritualité & Connexion Moderne</label>
+        <label>Précisez son besoin — Spiritualité & Connexion Moderne</label>
         <div class="radio-group">
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Trouver sa Mission de Vie')"><div class="radio-letter" style="font-size:10px">A</div><div class="radio-content"><div class="radio-title">Trouver sa Mission de Vie</div><div class="radio-desc">S'aligner avec ses valeurs et clarifier son chemin.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Détox Digitale & Présence')"><div class="radio-letter" style="font-size:10px">B</div><div class="radio-content"><div class="radio-title">Détox Digitale & Présence</div><div class="radio-desc">Apprendre à savourer l'instant présent sans le besoin constant de stimulation.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Intuition & Clarté')"><div class="radio-letter" style="font-size:10px">C</div><div class="radio-content"><div class="radio-title">Intuition & Clarté</div><div class="radio-desc">Faire confiance à sa "petite voix" intérieure pour prendre les meilleures décisions.</div></div></label>
           <label class="radio-option" onclick="selectSub(this, 'sub_besoin', 'Gratitude Radicale')"><div class="radio-letter" style="font-size:10px">D</div><div class="radio-content"><div class="radio-title">Gratitude Radicale</div><div class="radio-desc">Focaliser son attention sur l'abondance déjà présente dans sa vie au quotidien.</div></div></label>
-          <label class="radio-option" onclick="selectAutres(this, 'Autres_Spiritualité')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Spiritualité" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez votre besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
+          <label class="radio-option" onclick="selectAutres(this, 'Autres_Spiritualité')"><div class="radio-letter" style="font-size:10px">E</div><div class="radio-content"><div class="radio-title">Autres</div><div id="field-Autres_Spiritualité" class="hidden" style="margin-top:10px"><input type="text" class="text-input" placeholder="Précisez son besoin…" style="font-size:13px; padding:8px 12px; background: rgba(255,255,255,0.70); color: var(--text); border: 1px solid rgba(123,74,58,0.22);" oninput="state.sub_besoin = this.value" onclick="event.stopPropagation()"></div></div></label>
         </div>
       </div>
     </div>
@@ -1094,8 +1094,8 @@ body{background:var(--creme)!important}
   <div class="step" id="step-2bis">
     <div class="section-header">
       <div class="section-tag">Étape 2 bis sur 4 — Facultatif</div>
-      <h2>Vos affirmations <em style="color:#7b4a3a;">personnelles</em></h2>
-      <p>Écrivez les affirmations que vous souhaitez inclure dans votre séance. Pas d'obligation — remplissez autant de cases que vous le souhaitez. Fréquence Positive complétera le reste dans l'esprit de ce que vous avez écrit.</p>
+      <h2>Ses affirmations <em style="color:#7b4a3a;">personnelles</em></h2>
+      <p>Écrivez les phrases que vous aimeriez lui offrir. Pas d'obligation : remplissez autant de cases que vous le souhaitez. Nous compléterons le reste dans l'esprit de ce que vous avez écrit.</p>
     </div>
 
     <div id="affirmations-container"></div>
@@ -1110,18 +1110,18 @@ body{background:var(--creme)!important}
   <div class="step" id="step-3">
     <div class="section-header">
       <div class="section-tag">Étape 3 sur 4</div>
-      <h2>Une indication particulière ? <em style="color:#7b4a3a;">Facultatif.</em></h2>
-      <p>Si vous souhaitez que certaines affirmations résonnent encore plus fort, vous pouvez nous laisser un message. Une situation, une émotion, un contexte précis... Tout ce qui peut nous aider à personnaliser votre séance au maximum.</p>
+      <h2>Parlez-nous de la personne <em style="color:#7b4a3a;">Facultatif.</em></h2>
+      <p>Pour que ses affirmations lui parlent vraiment, dites-nous ce que la personne à qui vous l'offrez traverse en ce moment : une situation, un projet, un passage difficile, ce que vous lui souhaitez… Tout ce qui peut nous aider à écrire une séance qui lui ressemble.</p>
     </div>
 
     <div class="field">
       <label style="display:flex; align-items:center; gap:8px;">
-        Un mot à nous dire ?
+        Ce que vous voulez nous dire sur elle ou lui
         <span style="font-size:11px; color:#999; font-weight:400; background:rgba(123,74,58,0.08); padding:2px 10px; border-radius:20px;">Facultatif</span>
       </label>
       <textarea
         id="message_libre"
-        placeholder="Ex : Je traverse une période difficile au travail et j'aimerais retrouver confiance en mes capacités. Mon plus grand blocage est la peur du regard des autres…"
+        placeholder="Ex : Ma sœur commence un nouveau travail en janvier. Elle doute beaucoup d'elle et se met une pression énorme. J'aimerais qu'elle se sente capable et soutenue…"
         oninput="state.message_libre = this.value"
         style="
           width: 100%;
@@ -1142,7 +1142,7 @@ body{background:var(--creme)!important}
         onfocus="this.style.borderColor='#7b4a3a'"
         onblur="this.style.borderColor='rgba(123,74,58,0.2)'"
       ></textarea>
-      <p style="font-size:12px; color:#aaa; margin-top:8px;">✦ Ces informations restent confidentielles et servent uniquement à la création de votre séance.</p>
+      <p style="font-size:12px; color:#aaa; margin-top:8px;">✦ Ces informations restent confidentielles et servent uniquement à écrire sa séance. Elles ne figurent pas dans le cadeau.</p>
     </div>
 
     <div class="nav-buttons">
