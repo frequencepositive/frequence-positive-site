@@ -131,6 +131,13 @@ exports.handler = async (event) => {
         `Domaine : ${commande.domaine || '—'}`,
         `Sous-thème : ${commande.sub_besoin || '—'}`,
         ``,
+        `🎁 CADEAU`,
+        `Façon de l'offrir : ${commande.mode_cadeau || '—'}`,
+        `Envoi le 25/12 à : ${commande.email_destinataire || '—'}`,
+        `De la part de : ${commande.de_la_part_de || '—'}`,
+        `Petit mot : ${commande.message_cadeau || '—'}`,
+        `Tarif : ${commande.tarif_special || 'normal'}`,
+        ``,
         `💬 MESSAGE DU CLIENT`,
         `${commande.message_libre || '(aucun message)'}`,
         ``,
@@ -152,7 +159,7 @@ exports.handler = async (event) => {
         body: JSON.stringify({
           from: 'Frequence Positive <onboarding@resend.dev>',
           to: ['denismagine06@gmail.com'],
-          subject: `Nouvelle commande — ${prenom} ${nom} — ${commande.prix_total}`,
+          subject: `${commande.ambassadeur === 'Noël 2026' ? '🎄 CADEAU DE NOËL — ' : ''}Nouvelle commande — ${prenom} ${nom} — ${commande.prix_total}`,
           text: lignes,
         }),
       });
