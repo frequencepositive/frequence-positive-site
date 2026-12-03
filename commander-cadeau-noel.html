@@ -752,7 +752,7 @@ body{background:var(--creme)!important}
 .fp-versions .carte:nth-child(3){border-top-color:var(--or)!important}
 .noel-guirlande{text-align:center;font-size:20px;letter-spacing:8px;margin:6px 0 0}
 </style>
-<style id="noel-lignes">label.radio-option{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}[onclick^="selectDelai"] .radio-letter,[onclick^="choisirMoyen"] .radio-letter{margin:0!important;flex-shrink:0}</style>
+<style id="noel-lignes">label.radio-option{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}[onclick^="selectDelai"] .radio-letter,[onclick^="choisirMoyen"] .radio-letter{margin:0!important;flex-shrink:0}.radio-group:has(> [onclick^="selectDelai"]){display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}.radio-group:has(> [onclick^="selectDelai"]) > label{margin:0!important;padding:12px 14px!important}</style>
 </head>
 <body>
 
@@ -1194,14 +1194,14 @@ body{background:var(--creme)!important}
           <input type="radio" name="delai" value="standard">
           <div class="radio-letter">A</div>
           <div class="radio-content">
-            <div class="radio-title">Standard — Envoi sous 7 jours ouvrés <span class="price-badge" style="background:rgba(123,74,58,0.10);color:var(--brown)">Inclus</span></div>
+            <div class="radio-title">Standard · sous 7 jours ouvrés <span class="price-badge" style="background:rgba(123,74,58,0.10);color:var(--brown)">Inclus</span></div>
           </div>
         </label>
         <label class="radio-option" onclick="selectDelai(this, 'express')">
           <input type="radio" name="delai" value="express">
           <div class="radio-letter">B</div>
           <div class="radio-content">
-            <div class="radio-title">Express — Prioritaire, envoi sous 2 jours <span class="price-badge">+7,90€</span></div>
+            <div class="radio-title">Express · sous 2 jours ouvrés <span class="price-badge">+7,90€</span></div>
           </div>
         </label>
       </div>
