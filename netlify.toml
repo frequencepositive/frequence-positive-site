@@ -49,3 +49,16 @@
   to = "https://fp-sons.frequence-positive.workers.dev/l/:splat"
   status = 200
   force = true
+
+# Adresse courte de Noël, à écrire ou dire dans les Shorts (Denis, 03/12/2026) : comptée comme le lien suivi « noel »
+[[redirects]]
+  from = "/noel"
+  to = "https://fp-sons.frequence-positive.workers.dev/l/noel"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/noel/"
+  to = "https://fp-sons.frequence-positive.workers.dev/l/noel"
+  status = 200
+  force = true
