@@ -778,7 +778,7 @@ body{background:var(--creme)!important}
   </div>
   <div class="hero-tag" style="animation: fadeUp 0.8s ease both;">🎄 Un cadeau de Noël</div>
   <h1 style="animation: fadeUp 0.8s ease 0.1s both;">Offrez une séance d'affirmations,<br><em>écrite pour quelqu'un que vous aimez.</em></h1>
-  <p class="hero-sub" style="animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 0;">Son prénom, ce que la personne traverse, des mots choisis pour elle, avec la voix de Max ou de Sandra.</p><p class="noel-guirlande">❄ 🎄 ❄</p><div style="max-width:440px;margin:26px auto 0;background:#1b4636;border:2px solid #d4a54a;border-radius:18px;padding:20px 16px 18px"><p style="margin:0 0 14px;color:#f3d28a;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase">🎁 Le cadeau, tel qu'elle ou il le reçoit</p><a href="/emails/noel-exemple-cadeau.jpg" target="_blank" rel="noopener"><img src="/emails/noel-exemple-cadeau.jpg" alt="Exemple du mail cadeau : « Claire, un cadeau vous attend », de la part de Maman, avec son petit mot et le bouton Ouvrir mon cadeau" style="display:block;width:100%;max-width:330px;margin:0 auto;border-radius:12px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)"></a><p style="margin:14px auto 0;color:#e9dccb;font-family:Arial,sans-serif;font-size:13px;line-height:1.55">Exemple : avec son prénom, votre nom et votre petit mot. Que vous l'offriez vous-même ou que nous l'envoyions le 25 décembre. Touchez l'image pour l'agrandir.</p></div>
+  <p class="hero-sub" style="animation: fadeUp 0.8s ease 0.2s both; margin-bottom: 0;">Son prénom, ce que la personne traverse, des mots choisis pour elle, avec la voix de Max ou de Sandra.</p><p class="noel-guirlande">❄ 🎄 ❄</p><div id="exemple-cadeau" style="max-width:440px;margin:26px auto 0;background:#1b4636;border:2px solid #d4a54a;border-radius:18px;padding:20px 16px 18px"><p style="margin:0 0 14px;color:#f3d28a;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase">🎁 Le cadeau, tel qu'elle ou il le reçoit</p><a href="/emails/noel-exemple-cadeau.jpg" target="_blank" rel="noopener"><img src="/emails/noel-exemple-cadeau.jpg" alt="Exemple du mail cadeau : « Claire, un cadeau vous attend », de la part de Maman, avec son petit mot et le bouton Ouvrir mon cadeau" style="display:block;width:100%;max-width:330px;margin:0 auto;border-radius:12px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)"></a><p style="margin:14px auto 0;color:#e9dccb;font-family:Arial,sans-serif;font-size:13px;line-height:1.55">Exemple : avec son prénom, votre nom et votre petit mot. Que vous l'offriez vous-même ou que nous l'envoyions le 25 décembre. Touchez l'image pour l'agrandir.</p></div>
   <div style="max-width:400px; margin: 40px auto 0; animation: fadeUp 0.8s ease 0.3s both;">
     <div class="progress-bar-wrap">
       <div class="progress-bar" id="progress" style="width: 25%"></div>
@@ -1338,6 +1338,7 @@ function showStep(n) {
   if (typeof n === 'number') updateProgress();
   const intro = document.getElementById('intro-sections');
   if (intro) intro.style.display = 'none';
+  const ex = document.getElementById('exemple-cadeau'); if (ex) ex.style.display = 'none';
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -1346,6 +1347,7 @@ function showIntro() {
   document.getElementById('step-1').classList.add('active');
   const intro = document.getElementById('intro-sections');
   if (intro) intro.style.display = '';
+  const ex = document.getElementById('exemple-cadeau'); if (ex) ex.style.display = '';
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
