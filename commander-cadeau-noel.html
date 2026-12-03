@@ -1362,6 +1362,7 @@ function showStep(n) {
   const intro = document.getElementById('intro-sections');
   if (intro) intro.style.display = 'none';
   const ex = document.getElementById('exemple-cadeau'); if (ex) ex.style.display = 'none';
+  const bn = document.getElementById('bandeau-noel'); if (bn) bn.style.display = 'none';
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -1371,6 +1372,7 @@ function showIntro() {
   const intro = document.getElementById('intro-sections');
   if (intro) intro.style.display = '';
   const ex = document.getElementById('exemple-cadeau'); if (ex) ex.style.display = '';
+  const bn = document.getElementById('bandeau-noel'); if (bn) bn.style.display = '';
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
