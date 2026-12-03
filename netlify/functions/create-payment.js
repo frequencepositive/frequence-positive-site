@@ -24,7 +24,7 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { amount, email, prenom, nom, description, commande } = JSON.parse(event.body);
+    const { amount, email, prenom, nom, description, commande, moyen } = JSON.parse(event.body);
 
     if (!prixValide(amount, commande)) {
       console.error('Prix refusé', amount, commande && commande.offre, commande && commande.duree, commande && commande.delai);
@@ -34,7 +34,8 @@ exports.handler = async (event) => {
 
     // 1. Créer la Stripe Checkout Session
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card', 'klarna'],
+      // « Payer en 3 fois » choisi sur la page : on va directement sur Klarna (Denis, 03/12/2026)
+      payment_method_types: moyen === 'klarna' ? ['klarna'] : ['card', 'klarna'],
       mode: 'payment',
       customer_email: email,
       // Accord du client (CGV, début immédiat, renonciation à la rétractation) : preuve gardée avec le paiement
@@ -147,6 +148,7 @@ exports.handler = async (event) => {
         `Délai : ${commande.delai}`,
         ``,
         `💰 TOTAL : ${commande.prix_total}`,
+        `Paiement : ${commande.paiement || 'En une fois'}`,
         `Newsletter : ${commande.optin_comms || 'Non'}`,
         `Commande reçue le : ${now}`,
       ].join('\n');

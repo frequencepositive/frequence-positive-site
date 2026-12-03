@@ -1309,6 +1309,13 @@ body{background:var(--creme)!important}
     </div>
 
 
+    <div class="field" id="choix-paiement" style="margin:0 0 20px">
+      <label>💳 Comment voulez-vous payer ?</label>
+      <div class="radio-group">
+        <label class="radio-option selected" onclick="choisirMoyen(this, 'carte')"><input type="radio" name="moyen_paiement" value="carte" checked><div class="radio-letter">A</div><div class="radio-content"><div class="radio-title">En une fois, par carte</div></div></label>
+        <label class="radio-option" onclick="choisirMoyen(this, 'klarna')"><input type="radio" name="moyen_paiement" value="klarna"><div class="radio-letter">B</div><div class="radio-content"><div class="radio-title">En 3 fois sans frais, avec Klarna</div><div class="radio-desc">Vous arrivez directement sur Klarna pour payer en trois fois (sous réserve d'acceptation par Klarna).</div></div></label>
+      </div>
+    </div>
     <label class="accord-cgv" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin:0 0 20px;padding:14px 16px;background:rgba(255,255,255,0.6);border:1px solid rgba(123,74,58,0.3);border-radius:14px">
       <input type="checkbox" id="accord_cgv" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:#7b4a3a">
       <span style="font-size:13px;line-height:1.6;color:#2c2c2c">J'accepte les <a href="cgv.html" target="_blank" style="color:#7b4a3a">conditions générales de vente</a>. Je demande que la création de ma commande sur mesure commence tout de suite, et je renonce à mon droit de rétractation de 14 jours.</span>
@@ -1532,6 +1539,7 @@ async function envoyerPhoto() {
     photoUrl = d.url; return true;
   } catch (e) { alert("La photo n'a pas pu être envoyée. Réessayez, ou retirez-la pour continuer sans."); return false; }
 }
+function choisirMoyen(el, m) { select(el, 'moyen', m); }
 function choisirMode(el, mode) {
   select(el, 'mode_cadeau', mode);
   document.getElementById('champs-direct').style.display = mode === 'direct' ? '' : 'none';
@@ -1714,6 +1722,7 @@ async function submitForm() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         amount: montant,
+        moyen: state.moyen === 'klarna' ? 'klarna' : 'carte',
         email: email1,
         prenom: prenom,
         nom: nom,
@@ -1736,6 +1745,7 @@ async function submitForm() {
           ambiance: 'Choisi par Fréquence Positive',
           delai: state.delai || '—',
           prix_total: state.prix_total.toFixed(2) + ' €',
+          paiement: state.moyen === 'klarna' ? 'En 3 fois (Klarna)' : 'En une fois',
           ambassadeur: 'Noël 2026',
           tarif_special: 'Prix spécial de Noël — 39,90 € au lieu de 49,90 €',
           mode_cadeau: state.mode_cadeau === 'direct' ? 'Envoi le 25/12 au destinataire, de sa part' : 'Je la reçois et je l\'offre moi-même',
