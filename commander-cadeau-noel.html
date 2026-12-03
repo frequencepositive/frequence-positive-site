@@ -752,6 +752,7 @@ body{background:var(--creme)!important}
 .fp-versions .carte:nth-child(3){border-top-color:var(--or)!important}
 .noel-guirlande{text-align:center;font-size:20px;letter-spacing:8px;margin:6px 0 0}
 </style>
+<style id="noel-lignes">label.radio-option{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}[onclick^="selectDelai"] .radio-letter,[onclick^="choisirMoyen"] .radio-letter{margin:0!important;flex-shrink:0}</style>
 </head>
 <body>
 
@@ -1269,8 +1270,8 @@ body{background:var(--creme)!important}
     <div class="field" id="choix-paiement" style="margin:0 0 20px">
       <label>💳 Comment voulez-vous payer ?</label>
       <div class="radio-group">
-        <label class="radio-option selected" onclick="choisirMoyen(this, 'carte')"><input type="radio" name="moyen_paiement" value="carte" checked><div class="radio-letter">A</div><div class="radio-content"><div class="radio-title">En une fois, par carte</div></div></label>
-        <label class="radio-option" onclick="choisirMoyen(this, 'klarna')"><input type="radio" name="moyen_paiement" value="klarna"><div class="radio-letter">B</div><div class="radio-content"><div class="radio-title">En 3 fois sans frais, avec Klarna</div><div class="radio-desc">Vous arrivez directement sur Klarna pour payer en trois fois (sous réserve d'acceptation par Klarna).</div></div></label>
+        <label class="radio-option selected" onclick="choisirMoyen(this, 'carte')"><input type="radio" name="moyen_paiement" value="carte" checked><div class="radio-letter">A</div><div class="radio-content"><div class="radio-title">En une fois, par carte <span id="montant-carte" style="font-weight:600;color:#c2362f"></span></div></div></label>
+        <label class="radio-option" onclick="choisirMoyen(this, 'klarna')"><input type="radio" name="moyen_paiement" value="klarna"><div class="radio-letter">B</div><div class="radio-content"><div class="radio-title">En 3 fois sans frais, avec Klarna <span id="montant-klarna" style="font-weight:600;color:#c2362f"></span></div><div class="radio-desc">Vous arrivez directement sur Klarna pour payer en trois fois (sous réserve d'acceptation par Klarna).</div></div></label>
       </div>
     </div>
     <label class="accord-cgv" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin:0 0 20px;padding:14px 16px;background:rgba(255,255,255,0.6);border:1px solid rgba(123,74,58,0.3);border-radius:14px">
@@ -1801,6 +1802,19 @@ window.addEventListener('pageshow', (ev) => {
     (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
   if (revient) reprendreCommande();
 });
+</script>
+<script>
+// Montants à côté des choix de paiement, mis à jour quand on choisit l'express
+const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
+function majMoyens() {
+  const tot = state.prix_total || state.prix_base || 0, c = document.getElementById('montant-carte'), k = document.getElementById('montant-klarna');
+  if (!tot || !c || !k) return;
+  c.textContent = '(' + euros(tot) + ')';
+  const tiers = Math.round(tot / 3 * 100) / 100;
+  k.textContent = '(' + euros(tot) + ' : ' + (Math.abs(tiers * 3 - tot) < 0.005 ? '3 × ' + euros(tiers) : 'environ ' + euros(tiers) + ' par mois') + ')';
+}
+const _calcTotalNoel = calcTotal;
+calcTotal = function () { _calcTotalNoel(); majMoyens(); };
 </script>
 </body>
 </html>
