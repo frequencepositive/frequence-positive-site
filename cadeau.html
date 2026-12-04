@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un cadeau pour vous · Fréquence Positive</title>
+<link rel="icon" href="/favicon-32.png">
+<!-- Page cadeau de Noël, façon A (Denis, 03/12/2026) : l'acheteur reçoit ce lien et l'offre lui-même.
+     Prénom, « de la part de », petit mot et lien de la séance sont dans l'adresse, après le # (rien sur un serveur).
+     Lien fabriqué par emails/noel-cadeau/cadeau_noel.py page … -->
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f0ea;color:#2c2c2c;font-family:Figtree,Arial,sans-serif;min-height:100vh}
+.haut{background:#1b4636;border-bottom:4px solid #c2362f;text-align:center;padding:16px;color:#f3d28a;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
+main{max-width:600px;margin:0 auto;padding:0 0 40px}
+.paquet{position:relative;cursor:pointer;display:block;width:100%;border:0;background:none;padding:0}
+.paquet img{display:block;width:100%;height:auto}
+.paquet .invite{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fffdf7;color:#c2362f;border:3px solid #d4a54a;border-radius:999px;
+  padding:12px 26px;font:800 17px Figtree,Arial,sans-serif;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);white-space:nowrap;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+.ouvert .invite{display:none}
+.contenu{display:none;padding:28px 20px 0;text-align:center}
+.ouvert + .contenu{display:block;animation:monte .8s ease both}
+@keyframes monte{from{opacity:0;transform:translateY(20px)}}
+h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:#1b4636;line-height:1.25;margin-bottom:6px}
+.de{color:#6a5a52;font-size:16px;margin-bottom:24px}.de b{color:#c2362f}
+.mot{background:#fffdf7;border:2px solid #d4a54a;border-radius:16px;padding:22px 22px 18px;text-align:left;margin-bottom:24px}
+.mot .t{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c2362f;font-weight:800;margin-bottom:6px}
+.mot p.m{font-family:Georgia,serif;font-style:italic;font-size:19px;color:#33241d;line-height:1.6;margin-bottom:10px;white-space:pre-line}
+.mot p.s{font-family:Georgia,serif;font-style:italic;color:#1b4636;text-align:right}
+.texte{text-align:left;font-size:15.5px;line-height:1.7;margin-bottom:18px}
+.cadre{background:#1b4636;border:2px solid #d4a54a;border-radius:14px;padding:26px 20px;margin:6px 0 26px}
+.bouton{display:inline-block;background:#c2362f;color:#fff;font-weight:800;font-size:17px;padding:16px 42px;border-radius:999px;text-decoration:none}
+.cadre p{color:#e9dccb;font-size:13px;margin-top:14px}
+.v{text-align:left;font-size:15px;line-height:1.6;margin-bottom:8px}
+.flocons{text-align:center;font-size:18px;letter-spacing:6px;margin:22px 0}
+.sig{display:flex;align-items:center;gap:12px;text-align:left;font-family:Georgia,serif;font-style:italic;color:#7b4a3a;margin:8px 0 26px}
+.sig img{width:48px;height:43px}
+.bas{background:#1b4636;border-top:4px solid #c2362f;color:#c9d8cf;text-align:center;font-size:12px;line-height:1.6;padding:22px 20px}
+.bas a{color:#f3d28a;text-decoration:none}
+.erreur{padding:60px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="haut">❄ Joyeux Noël ❄</div>
+<main id="page">
+  <button class="paquet" id="paquet" type="button" aria-label="Ouvrir le cadeau">
+    <img src="/emails/noel-paquet.jpg" alt="Un paquet cadeau rouge avec un ruban doré">
+    <span class="invite">🎁 Touchez pour ouvrir</span>
+  </button>
+  <div class="contenu">
+    <h1 id="titre"></h1>
+    <p class="de">De la part de <b id="de"></b></p>
+    <div class="mot" id="mot" hidden><p class="t">Son petit mot</p><p class="m" id="mot-texte"></p><p class="s" id="mot-sig"></p></div>
+    <p class="texte"><span class="de-nom"></span> vous offre <strong>une séance d'affirmations écrite pour vous</strong> : des phrases choisies pour vous, avec votre prénom, portées par la voix de <span id="voix"></span> et une musique douce.</p>
+    <div class="cadre"><a class="bouton" id="lien" href="#" target="_blank" rel="noopener">🎁 Ouvrir mon cadeau</a><p>À écouter au calme, avec un casque si vous en avez un.</p></div>
+    <p class="texte"><strong>Dans votre cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que vous le souhaitez :</p>
+    <p class="v">🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, vos affirmations, puis un dernier souffle.</p>
+    <p class="v">🔁 <strong>La boucle</strong> : vos affirmations seules, pendant une trentaine de minutes.</p>
+    <p class="v">🎶 <strong>La musique seule</strong>, sans voix, pour vos moments calmes.</p>
+    <p class="flocons">❄ 🎄 ❄</p>
+    <p class="texte">Nous vous souhaitons un très joyeux Noël, et une belle écoute.</p>
+    <div class="sig"><img src="/emails/kiwi-signature.png" alt="Kiwi"><span>Avec beaucoup de gratitude,<br><strong>L'équipe Fréquence Positive</strong></span></div>
+  </div>
+</main>
+<div class="bas">Fréquence Positive crée des séances audio d'affirmations, écrites pour chaque personne.<br><a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a><br>Une séance est un moment de bien-être : elle ne remplace pas un professionnel de santé.</div>
+<script>
+(function () {
+  let d = null;
+  try {
+    const b = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b + '='.repeat((4 - b.length % 4) % 4));
+    d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+  } catch (e) {}
+  if (!d || !d.p || !d.l || !/^https:\/\//.test(d.l)) {
+    document.getElementById('page').innerHTML = '<div class="erreur"><h1>Ce lien de cadeau est incomplet</h1><p style="margin-top:12px">Copiez le lien en entier, ou écrivez-nous à hello@frequence-positive.fr : nous vous aidons.</p></div>';
+    return;
+  }
+  const t = (id, v) => { document.getElementById(id).textContent = v; };
+  t('titre', d.p + ', un cadeau vous attend 🎁');
+  t('de', d.d || '');
+  t('voix', d.v === 'Max' ? 'Max' : 'Sandra');
+  document.querySelectorAll('.de-nom').forEach((e) => { e.textContent = d.d || 'Quelqu\'un qui vous aime'; });
+  if (d.m) { document.getElementById('mot').hidden = false; t('mot-texte', '« ' + d.m + ' »'); t('mot-sig', d.d || ''); }
+  document.getElementById('lien').href = d.l;
+  document.title = d.p + ', un cadeau pour vous · Fréquence Positive';
+  const p = document.getElementById('paquet');
+  p.onclick = () => { p.classList.add('ouvert'); p.onclick = null; };
+})();
+</script>
+</body>
+</html>

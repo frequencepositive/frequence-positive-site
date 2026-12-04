@@ -47,7 +47,8 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         email: email,
-        listIds: [BREVO_LIST_ACHETEURS],
+        // Cadeau de Noël 2026 : aussi la liste 38, exclue des rappels du 11 et du 18 décembre (Denis, 03/12/2026)
+        listIds: session.metadata && session.metadata.noel === '2026' ? [BREVO_LIST_ACHETEURS, 38] : [BREVO_LIST_ACHETEURS],
         updateEnabled: true,
       }),
     });

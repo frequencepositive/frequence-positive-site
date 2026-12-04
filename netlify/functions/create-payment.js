@@ -41,7 +41,9 @@ exports.handler = async (event) => {
       mode: 'payment',
       customer_email: email,
       // Accord du client (CGV, début immédiat, renonciation à la rétractation) : preuve gardée avec le paiement
-      metadata: { accord_cgv: commande && commande.accord_cgv === 'Oui' ? `Oui, le ${new Date().toISOString()}` : 'Non' },
+      metadata: { accord_cgv: commande && commande.accord_cgv === 'Oui' ? `Oui, le ${new Date().toISOString()}` : 'Non',
+        // Cadeau de Noël : mark-buyer.js range l'acheteur dans la liste Brevo 38 (retirée des rappels du 11 et du 18)
+        ...(commande && commande.ambassadeur === 'Noël 2026' ? { noel: '2026' } : {}) },
       line_items: [
         {
           price_data: {
