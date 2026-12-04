@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Un cadeau pour vous · Fréquence Positive</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un cadeau pour vous 🎁">
+<meta property="og:description" content="Quelqu'un a pensé à vous pour Noël : une séance d'affirmations écrite pour vous, avec un petit mot.">
+<meta property="og:image" content="https://frequence-positive.fr/emails/noel-cadeau-pour-vous.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="/favicon-32.png">
 <!-- Page cadeau de Noël, façon A (Denis, 03/12/2026) : l'acheteur reçoit ce lien et l'offre lui-même.
-     Prénom, « de la part de », petit mot et lien de la séance sont dans l'adresse, après le # (rien sur un serveur).
+     Prénom, « de la part de », petit mot, photo (facultative) et lien de la séance sont dans l'adresse, après le # (rien sur un serveur).
      Lien fabriqué par emails/noel-cadeau/cadeau_noel.py page … -->
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -34,13 +42,31 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
 .cadre{background:#1b4636;border:2px solid #d4a54a;border-radius:14px;padding:26px 20px;margin:6px 0 26px}
 .bouton{display:inline-block;background:#c2362f;color:#fff;font-weight:800;font-size:17px;padding:16px 42px;border-radius:999px;text-decoration:none}
 .cadre p{color:#e9dccb;font-size:13px;margin-top:14px}
+.cadre h2{font-family:'Young Serif',Georgia,serif;font-weight:400;color:#f3d28a;font-size:22px;margin-bottom:16px}
+.fichiers{display:grid;gap:10px;text-align:left}
+.fichier{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#fffdf7;color:#1b4636;border-radius:14px;padding:12px 14px;border:2px solid #d4a54a}
+.fichier .nom{flex:1 1 160px}
+.fichier .btns{display:flex;gap:8px;margin-left:auto}
+.fichier .ic{font-size:24px}.fichier b{display:block;font-size:15.5px}.fichier small{display:block;color:#6a5a52;font-size:13px}
+.fichier .go{background:#c2362f;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:8px 13px;white-space:nowrap;text-decoration:none}
+.fichier .dl{background:#1b4636;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:8px 13px;white-space:nowrap;text-decoration:none}
+.garder{background:#fff4d6;border:2px dashed #c2362f;border-radius:14px;padding:16px 18px;text-align:left;margin:0 0 26px;font-size:15px;line-height:1.6;color:#33241d}
+.garder b{color:#c2362f}
 .v{text-align:left;font-size:15px;line-height:1.6;margin-bottom:8px}
 .flocons{text-align:center;font-size:18px;letter-spacing:6px;margin:22px 0}
 .sig{display:flex;align-items:center;gap:12px;text-align:left;font-family:Georgia,serif;font-style:italic;color:#7b4a3a;margin:8px 0 26px}
 .sig img{width:48px;height:43px}
 .bas{background:#1b4636;border-top:4px solid #c2362f;color:#c9d8cf;text-align:center;font-size:12px;line-height:1.6;padding:22px 20px}
 .bas a{color:#f3d28a;text-decoration:none}
+.reseaux{display:flex;justify-content:center;gap:12px;margin:0 0 14px}
+.reseaux a{width:42px;height:42px;border-radius:50%;background:#f3d28a;display:grid;place-items:center}
+.reseaux svg{width:20px;height:20px;fill:#1b4636}
+.reseaux-t{color:#f3d28a;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
 .erreur{padding:60px 20px;text-align:center}
+.polaroid[hidden]{display:none}
+.polaroid{display:inline-block;background:#fff;padding:10px 10px 14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:rotate(-3deg);margin:0 0 26px}
+.polaroid img{display:block;width:210px;height:210px;object-fit:cover}
+.polaroid span{display:block;font-family:Georgia,serif;font-style:italic;color:#33241d;font-size:15px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -53,19 +79,21 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
   <div class="contenu">
     <h1 id="titre"></h1>
     <p class="de">De la part de <b id="de"></b></p>
+    <div class="polaroid" id="polaroid" hidden><img id="photo" alt=""><span id="photo-nom"></span></div>
     <div class="mot" id="mot" hidden><p class="t">Son petit mot</p><p class="m" id="mot-texte"></p><p class="s" id="mot-sig"></p></div>
     <p class="texte"><span class="de-nom"></span> vous offre <strong>une séance d'affirmations écrite pour vous</strong> : des phrases choisies pour vous, avec votre prénom, portées par la voix de <span id="voix"></span> et une musique douce.</p>
-    <div class="cadre"><a class="bouton" id="lien" href="#" target="_blank" rel="noopener">🎁 Ouvrir mon cadeau</a><p>À écouter au calme, avec un casque si vous en avez un.</p></div>
     <p class="texte"><strong>Dans votre cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que vous le souhaitez :</p>
     <p class="v">🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, vos affirmations, puis un dernier souffle.</p>
     <p class="v">🔁 <strong>La boucle</strong> : vos affirmations seules, pendant une trentaine de minutes.</p>
     <p class="v">🎶 <strong>La musique seule</strong>, sans voix, pour vos moments calmes.</p>
+    <div class="cadre" id="cadre"><h2>🎁 Votre cadeau</h2><div class="fichiers" id="fichiers"></div><p>À écouter au calme, avec un casque si vous en avez un.</p></div>
+    <div class="garder">📥 <b>Pensez à enregistrer vos séances</b> sur votre téléphone ou votre ordinateur, dès aujourd'hui : touchez «&nbsp;Télécharger&nbsp;» à côté de chaque fichier. <b>Nous les gardons seulement un mois.</b> Une fois enregistrées, elles sont à vous, pour toujours.</div>
     <p class="flocons">❄ 🎄 ❄</p>
     <p class="texte">Nous vous souhaitons un très joyeux Noël, et une belle écoute.</p>
     <div class="sig"><img src="/emails/kiwi-signature.png" alt="Kiwi"><span>Avec beaucoup de gratitude,<br><strong>L'équipe Fréquence Positive</strong></span></div>
   </div>
 </main>
-<div class="bas">Fréquence Positive crée des séances audio d'affirmations, écrites pour chaque personne.<br><a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a><br>Une séance est un moment de bien-être : elle ne remplace pas un professionnel de santé.</div>
+<div class="bas"><p class="reseaux-t">Retrouvez-nous</p><div class="reseaux"><a href="https://www.youtube.com/@FREQUENCE.POSITIVE" target="_blank" rel="noopener" aria-label="Fréquence Positive sur YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg></a><a href="https://www.instagram.com/hello.frequencepositive/" target="_blank" rel="noopener" aria-label="Fréquence Positive sur Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a><a href="https://www.facebook.com/frequencepositive" target="_blank" rel="noopener" aria-label="Fréquence Positive sur Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a><a href="https://www.tiktok.com/@frequencepositive" target="_blank" rel="noopener" aria-label="Fréquence Positive sur TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.3V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9a4.8 4.8 0 0 1-1-.2z"/></svg></a></div>Fréquence Positive crée des séances audio d'affirmations, écrites pour chaque personne.<br><a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a><br>Une séance est un moment de bien-être : elle ne remplace pas un professionnel de santé.</div>
 <script>
 (function () {
   let d = null;
@@ -74,7 +102,13 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
     const bin = atob(b + '='.repeat((4 - b.length % 4) % 4));
     d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
   } catch (e) {}
-  if (!d || !d.p || !d.l || !/^https:\/\//.test(d.l)) {
+  // Les 4 fichiers de la livraison (b, a, vi, i), ou le seul lien du dossier (l) pour les tout premiers cadeaux
+  // Ordre voulu par Denis (04/12/2026) : vidéo, audio, boucle, musique seule
+  const FICHIERS = [['vi', '🎬', 'La séance complète', 'En vidéo'], ['a', '🎧', 'La séance complète', 'En audio'],
+    ['b', '🔁', 'La boucle', 'Vos affirmations seules, environ 30 minutes'], ['i', '🎶', 'La musique seule', 'Sans voix, pour vos moments calmes'], ['l', '📁', 'Toute votre séance', 'Les fichiers de votre cadeau']];
+  const https = (v) => typeof v === 'string' && /^https:\/\//.test(v);
+  const liste = d ? FICHIERS.filter(([k]) => https(d[k])) : [];
+  if (!d || !d.p || !liste.length) {
     document.getElementById('page').innerHTML = '<div class="erreur"><h1>Ce lien de cadeau est incomplet</h1><p style="margin-top:12px">Copiez le lien en entier, ou écrivez-nous à hello@frequence-positive.fr : nous vous aidons.</p></div>';
     return;
   }
@@ -84,10 +118,28 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
   t('voix', d.v === 'Max' ? 'Max' : 'Sandra');
   document.querySelectorAll('.de-nom').forEach((e) => { e.textContent = d.d || 'Quelqu\'un qui vous aime'; });
   if (d.m) { document.getElementById('mot').hidden = false; t('mot-texte', '« ' + d.m + ' »'); t('mot-sig', d.d || ''); }
-  document.getElementById('lien').href = d.l;
+  // Photo de l'acheteur (facultative) : seulement celles du relais photo de Noël 
+  if (d.f && (/^https:\/\/fp-sons\.frequence-positive\.workers\.dev\/photo-cadeau\/[a-f0-9]{32}\.jpg$/.test(d.f))) {
+    const im = document.getElementById('photo');
+    im.onload = () => { document.getElementById('polaroid').hidden = false; };
+    im.src = d.f; t('photo-nom', (d.d || '') + ' 🎄');
+  }
+  const box = document.getElementById('fichiers');
+  liste.forEach(([k, ic, titre, sous]) => {
+    const a = document.createElement('div'); a.className = 'fichier';
+    a.innerHTML = '<span class="ic"></span><span class="nom"><b></b><small></small></span><span class="btns"><a class="go" target="_blank" rel="noopener"></a><a class="dl" target="_blank" rel="noopener">📥 Télécharger</a></span>';
+    a.querySelector('.ic').textContent = ic; a.querySelector('b').textContent = titre; a.querySelector('small').textContent = sous;
+    const go = a.querySelector('.go'); go.href = d[k]; go.textContent = k === 'vi' ? '▶ Regarder' : '▶ Écouter';
+    // Fichier Google Drive : lien de téléchargement direct (sinon, la page du fichier, qui a son bouton « Télécharger »)
+    const id = (/drive\.google\.com\/file\/d\/([\w-]+)/.exec(d[k]) || /[?&]id=([\w-]+)/.exec(d[k]) || [])[1];
+    const dl = a.querySelector('.dl'); dl.href = id ? 'https://drive.google.com/uc?export=download&id=' + id : d[k];
+    if (k === 'l') dl.remove();   // un dossier entier : on l'ouvre, Drive propose « Tout télécharger »
+    box.appendChild(a);
+  });
   document.title = d.p + ', un cadeau pour vous · Fréquence Positive';
   const p = document.getElementById('paquet');
   p.onclick = () => { p.classList.add('ouvert'); p.onclick = null; };
+  if (d.o) p.onclick();   // exemples de la page de commande : déjà ouvert
 })();
 </script>
 </body>
