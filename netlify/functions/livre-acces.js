@@ -22,11 +22,12 @@ const mail = (prenom, lien) => {
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Votre livre</title></head>
 <body style="margin:0;padding:0;background-color:#f5f0ea">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f0ea" style="background-color:#f5f0ea"><tr><td align="center" style="padding:0">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f0ea" style="max-width:600px;width:100%;background-color:#f5f0ea">
-<tr><td bgcolor="#2f5a4c" style="background-color:#2f5a4c;padding:34px 22px;text-align:center">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f0ea" style="background-color:#f5f0ea">
+<tr><td align="center" bgcolor="#2f5a4c" style="background-color:#2f5a4c;padding:34px 22px;text-align:center">
 <p style="margin:0 0 8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#f3c98b;font-family:Arial,sans-serif">✦ Fréquence Positive · Votre livre</p>
 <h1 style="margin:0;font-family:Georgia,serif;font-size:26px;font-weight:400;color:#f7f1e6;line-height:1.3">Tes affirmations positives, autrement</h1></td></tr>
+<tr><td align="center" style="padding:0">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f0ea" style="max-width:600px;width:100%;background-color:#f5f0ea">
 <tr><td align="center" bgcolor="#f5f0ea" style="padding:26px 20px 0;background-color:#f5f0ea">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
 <td style="vertical-align:bottom;padding-right:6px"><img src="${SITE}/livre/couverture.jpg" width="150" alt="La couverture du livre" style="display:block;width:150px;height:auto;border:0;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.25)"></td>
@@ -62,10 +63,11 @@ ${p('Les <strong>cinq séances audio</strong> s’ouvrent depuis le livre, à la
 <td style="padding-right:12px;vertical-align:middle"><img src="${SITE}/emails/kiwi-signature.png" width="48" height="43" alt="Kiwi" style="display:block;width:48px;height:43px;border:0"></td>
 <td style="vertical-align:middle"><p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.45;color:#7b4a3a">Bonne lecture,<br><strong>L’équipe Fréquence Positive</strong></p></td></tr></table>
 </td></tr>
-<tr><td bgcolor="#2f5a4c" style="background-color:#2f5a4c;padding:22px 20px;text-align:center">
+</table></td></tr>
+<tr><td align="center" bgcolor="#2f5a4c" style="background-color:#2f5a4c;padding:22px 20px;text-align:center">
 <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:12px;color:#dcebe4">Une question ? <a href="mailto:hello@frequence-positive.fr" style="color:#f3c98b;text-decoration:none">hello@frequence-positive.fr</a></p>
 <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;line-height:1.6;color:#b9d2c7">Vous recevez ce mail suite à votre achat sur frequence-positive.fr.<br>Ce livre est un outil de bien-être, il ne remplace pas un professionnel de santé.</p></td></tr>
-</table></td></tr></table></body></html>`;
+</table></body></html>`;
 };
 
 async function brevo(chemin, methode, corps, cle = process.env.BREVO_API_KEY) {
