@@ -62,7 +62,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
+    # SAMEORIGIN (et non DENY) : la page /le-livre affiche l'extrait du livre dans un cadre (Denis, 07/12/2026). Les autres sites restent bloqués.
+    X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
 
 # Liens suivis (Denis, 03/12/2026) : frequence-positive.fr/l/<lien> passe par le relais fp-sons, qui compte le clic
