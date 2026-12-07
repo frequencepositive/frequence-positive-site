@@ -28,6 +28,8 @@ function trouver(f) {
 
 exports.handler = async (event) => {
   const q = event.queryStringParameters || {};
+  // contrôle après mise en ligne : les fichiers sont-ils bien inclus ? (ne dit rien d'autre)
+  if (q.f === 'verif') return { statusCode: 200, headers: { 'Content-Type': 'text/plain' }, body: trouver('livre.epub') && trouver('pages/p130.webp') ? 'ok' : 'absent' };
   if (!cleValide(q.cle)) return { statusCode: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: 'Lien d’accès non valable. Écrivez-nous : hello@frequence-positive.fr' };
   const f = String(q.f || '');
   if (!AUTORISES.test(f)) return { statusCode: 404, body: 'Fichier inconnu' };
