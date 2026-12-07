@@ -6,6 +6,13 @@
   node_bundler = "esbuild"
   included_files = ["netlify/functions/**"]
 
+# QR code du cahier d'exercices, page 8 du livre 1 (Denis, 07/12/2026)
+[[redirects]]
+  from = "/livre/cahier"
+  to = "/livre/cahier-tes-affirmations-positives-autrement.pdf"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/accueil.html"
   to = "/"
