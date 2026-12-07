@@ -6,6 +6,33 @@
   node_bundler = "esbuild"
   included_files = ["netlify/functions/**"]
 
+# Livre 1 numérique (Denis, 07/12/2026) : les fichiers du livre complet ne sont lus QUE par cette fonction,
+# après vérification de la clé de l'acheteur. Le dossier est bloqué en accès direct plus bas.
+[functions."livre-fichier"]
+  included_files = ["livre-prive/**"]
+
+[[redirects]]
+  from = "/livre-prive/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Page de vente et pages de l'acheteur (adresses courtes)
+[[redirects]]
+  from = "/le-livre"
+  to = "/le-livre.html"
+  status = 200
+
+[[redirects]]
+  from = "/livre/merci"
+  to = "/livre/merci.html"
+  status = 200
+
+[[redirects]]
+  from = "/livre/lire"
+  to = "/livre/lire.html"
+  status = 200
+
 # QR code du cahier d'exercices, page 8 du livre 1 : /livre/cahier = livre/cahier.html (cahier à remplir en ligne,
 # avec le bouton du PDF à imprimer). Le PDF reste à /livre/cahier-tes-affirmations-positives-autrement.pdf (Denis, 07/12/2026)
 

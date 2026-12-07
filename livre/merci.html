@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Merci ! Votre livre vous attend | Fréquence Positive</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#33241d;--doux:#6d5b50;--creme:#fbf7f0;--sauge2:#2f5a4c;--brun:#7b4a3a;--or:#f3c98b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--encre);background:linear-gradient(#fbdcc3,#fbe9d8 40%,var(--creme));min-height:100vh}
+h1{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;font-size:clamp(2rem,5vw,2.8rem);text-wrap:balance}
+.boite{max-width:640px;margin:0 auto;padding:46px 22px 60px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:'Young Serif',serif;margin-bottom:34px}.logo img{width:32px;height:32px}
+.couv{width:150px;margin:0 auto 26px;border-radius:3px;box-shadow:0 22px 40px -16px rgba(51,36,29,.6)}
+p{color:var(--doux);margin:14px auto;max-width:30em}
+.grand{display:block;background:var(--sauge2);color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:18px 26px;border-radius:16px;margin:26px auto 12px;max-width:380px}
+.grand:hover{background:#234439}
+.petits{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.petits a{background:#fff;border:1.5px solid rgba(47,90,76,.3);color:var(--sauge2);text-decoration:none;font-weight:600;padding:11px 16px;border-radius:12px;font-size:.95rem}
+.carte{background:#fff;border-radius:18px;padding:20px 22px;margin-top:28px;text-align:left;box-shadow:0 16px 36px -22px rgba(123,74,58,.5)}
+.carte b{color:var(--encre)}.carte p{margin:6px 0;max-width:none}
+.attente{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid rgba(47,90,76,.25);border-top-color:var(--sauge2);animation:t 1s linear infinite;margin-top:20px}
+@keyframes t{to{transform:rotate(360deg)}}
+.cache{display:none}
+</style>
+</head>
+<body>
+<div class="boite">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <img class="couv" src="/livre/couverture.jpg" alt="Tes affirmations positives, autrement">
+
+  <div id="charge"><h1>Merci&nbsp;!</h1><p>Nous préparons votre livre…</p><span class="attente" aria-hidden="true"></span></div>
+
+  <div id="pret" class="cache">
+    <h1>Merci<span id="prenom"></span>&nbsp;! Votre livre vous attend</h1>
+    <p>Vous pouvez le lire tout de suite. Nous venons aussi de vous l’envoyer par e-mail (<span id="mail"></span>), avec votre lien personnel, pour toujours.</p>
+    <a class="grand" id="lire" href="#">📖 Ouvrir mon livre</a>
+    <div class="petits"><a id="epub" href="#">⬇ EPUB (liseuse)</a><a id="pdf" href="#">⬇ PDF</a><a href="/livre/cahier" target="_blank" rel="noopener">✎ Mon cahier d’exercices</a></div>
+    <div class="carte">
+      <p><b>Sur ordinateur</b>, le livre s’ouvre en double page, et ses pages se tournent. <b>Sur téléphone</b>, le texte s’adapte à votre écran.</p>
+      <p><b>Pas de mail ?</b> Regardez dans vos spams ou dans l’onglet « Promotions », et ajoutez hello@frequence-positive.fr à vos contacts.</p>
+    </div>
+  </div>
+
+  <div id="souci" class="cache">
+    <h1>Votre paiement est bien reçu</h1>
+    <p id="souci-txt">Votre livre met un peu plus de temps que prévu à se préparer. Rechargez cette page dans une minute. Si rien ne change, écrivez-nous à <a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a> : nous vous l’envoyons tout de suite.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const sid = new URLSearchParams(location.search).get('session_id');
+const montrer = id => ['charge', 'pret', 'souci'].forEach(x => $(x).classList.toggle('cache', x !== id));
+async function verifier(essai = 0) {
+  if (!sid) { $('souci-txt').textContent = 'Cette page s’ouvre après un achat. Votre livre est dans le mail reçu après le paiement.'; return montrer('souci'); }
+  try {
+    const r = await fetch('/.netlify/functions/livre-acces', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid }) });
+    if (r.status === 202 && essai < 15) return setTimeout(() => verifier(essai + 1), 2000);   // paiement pas encore confirmé
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(), k = encodeURIComponent(d.cle);
+    localStorage.setItem('fp-livre1-cle', d.cle);
+    $('prenom').textContent = d.prenom ? ' ' + d.prenom : '';
+    $('mail').textContent = d.email;
+    $('lire').href = '/livre/lire?cle=' + k;
+    $('epub').href = '/.netlify/functions/livre-fichier?cle=' + k + '&f=livre.epub';
+    $('pdf').href = '/.netlify/functions/livre-fichier?cle=' + k + '&f=livre.pdf';
+    montrer('pret');
+  } catch { essai < 3 ? setTimeout(() => verifier(essai + 1), 2500) : montrer('souci'); }
+}
+verifier();
+</script>
+</body>
+</html>

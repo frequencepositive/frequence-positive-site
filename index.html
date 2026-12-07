@@ -35,6 +35,8 @@ img{display:block;max-width:100%}
 .ligne-form input{flex:1 1 200px;min-width:0;font:inherit;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(47,90,76,.3);background:#fff}
 .prevenir small{display:block;margin-top:8px;color:var(--doux);font-size:.85rem}
 .prevenir .piege{position:absolute;left:-9999px}
+.avant-premiere{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem;color:var(--brun);margin-bottom:18px;box-shadow:0 6px 18px -8px rgba(123,74,58,.4)}.avant-premiere i{width:8px;height:8px;border-radius:50%;background:#e0703f;box-shadow:0 0 0 4px #e0703f33;flex:none}
+.prevenir small{margin-top:14px}
 .klarna-offre{margin:6px 0 10px}.klarna-offre span{display:inline-block;background:#f3e2c4;color:#5A3028;font-weight:700;font-size:.88rem;padding:5px 12px;border-radius:999px}.klarna-offre small{display:block;font-size:.72rem;color:var(--doux);margin-top:4px}
 .btn.bientot{background:transparent;color:var(--sauge2);border:1.5px dashed var(--sauge2);cursor:default}
 .btn:hover{background:#234439}
@@ -307,14 +309,11 @@ blockquote footer b{display:block;color:var(--encre);font-weight:600;font-size:.
     <p class="devise">Pas de promesse magique. Des mots à vous, pour vous.</p>
     <p>D'où viennent les affirmations, pourquoi les grandes phrases peuvent sonner faux, et comment écrire des phrases qui vous conviennent.</p>
     <p>Avec cinq séances audio guidées par la voix de Max, et un cahier d'exercices offert pour suivre votre évolution, à imprimer ou à remplir en ligne.</p>
-    <form class="prevenir" id="prevenir">
-      <p class="bientot-titre">Bientôt sur Amazon</p>
-      <label for="email-livre">Inscrivez-vous à notre newsletter : nous vous préviendrons le jour de la sortie du livre.</label>
-      <div class="ligne-form"><input type="email" id="email-livre" name="email" autocomplete="email" maxlength="120" placeholder="Votre adresse e-mail" required>
-      <button class="btn" type="submit">Je m’inscris</button></div>
-      <input type="text" name="piege" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
-      <small id="livre-msg" role="status">Vous recevrez aussi nos nouveautés. Désinscription en un clic. <a href="confidentialite.html">Confidentialité</a></small>
-    </form></div>
+    <div class="prevenir">
+      <p class="avant-premiere"><i></i>Disponible maintenant, en avant-première sur notre site</p>
+      <div class="actions"><a class="btn" href="/le-livre">Lire le livre · 4,99&nbsp;€</a><a class="lien" href="/le-livre#extrait">Feuilleter le début</a></div>
+      <small>Bientôt sur Amazon, en livre papier et sur Kindle. Ici, vous pouvez le lire dès aujourd’hui.</small>
+    </div></div>
 </div></section>
 
 <section class="mesure" id="mesure"><div class="in">
@@ -354,21 +353,6 @@ blockquote footer b{display:block;color:var(--encre);font-weight:600;font-size:.
   <nav aria-label="Bas de page"><a href="faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="blog.html">Blog</a><a href="cgv.html">CGV</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
 </div></footer>
 
-<script>
-document.getElementById('prevenir').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target), b = e.target.querySelector('button'), m = document.getElementById('livre-msg');
-  b.disabled = true;
-  try {
-    const r = await fetch('/.netlify/functions/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: f.get('email'), piege: f.get('piege') }) });
-    if (!r.ok) throw new Error(r.status);
-    e.target.querySelector('.ligne-form').hidden = true;
-    m.textContent = 'C’est noté, merci ! Nous vous préviendrons le jour de la sortie.';
-  } catch { m.textContent = 'L’envoi n’a pas marché. Vérifiez votre adresse, puis réessayez.'; }
-  b.disabled = false;
-});
-</script>
 <script>
 const PHRASES=[["Je suis une personne pleine de confiance.","J'apprends à me faire confiance."],["Tout va bien dans ma vie.","C'est possible que ce moment passe."],["Je n'ai peur de rien.","Petit à petit, j'ose un peu plus."],["Je m'aime totalement.","J'apprends à me parler plus doucement."]];
 const c=document.getElementById('carnet'),av=document.getElementById('av'),ap=document.getElementById('ap');let i=0;
