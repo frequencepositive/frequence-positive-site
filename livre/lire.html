@@ -130,8 +130,9 @@ html.extrait .barre{height:50px}html.extrait #scene{top:52px;bottom:70px}html.ex
 <div id="sommaire"><div class="panneau">
   <h2>Sommaire</h2><div id="liste"></div>
   <div class="bas">
-    <a href="#" id="dlEpub">⬇ Télécharger pour liseuse (EPUB)</a>
-    <a href="#" id="dlPdf">⬇ Télécharger en PDF</a>
+    <a href="#" id="dlIos" class="cache">📚 Ajouter à Livres (iPhone)</a>
+    <a href="#" id="dlEpub">⬇ Pour ma liseuse (Kobo, Kindle…)</a>
+    <a href="#" id="dlPdf">⬇ Pour imprimer</a>
     <a href="https://frequence-positive.fr/livre/cahier" target="_blank" rel="noopener">✎ Ton cahier d’exercices</a>
   </div>
 </div></div>
@@ -284,6 +285,7 @@ qs('#bSon').onclick = () => { sonOn = !sonOn; localStorage.setItem('fp-son', son
 majSon();
 qs('#bMode').onclick = () => choisir(mode === 'livre' ? 'texte' : 'livre');
 qs('#dlEpub').href = FICHIER('livre.epub'); qs('#dlPdf').href = FICHIER('livre.pdf');
+if (!EXTRAIT && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) { qs('#dlIos').href = FICHIER('livre.epub'); qs('#dlIos').classList.remove('cache'); }
 
 // clavier
 addEventListener('keydown', e => {

@@ -36,6 +36,8 @@ h1{font-size:clamp(2.1rem,4.4vw,3.2rem);letter-spacing:-.015em}
 .grand:hover{background:#234439;transform:translateY(-2px)}
 .aussi{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-weight:600;font-size:.97rem}
 .aussi a{color:var(--sauge2);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.astuce{font-size:.9rem;color:var(--doux);margin-top:10px}.aide{font-size:.9rem;color:var(--doux);margin-top:10px;max-width:30em;background:#fff;border-radius:12px;padding:10px 14px}
+#ios{background:var(--encre);color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px}
 
 .suite{padding:64px 0 30px}
 .suite h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:22px}
@@ -77,8 +79,10 @@ h1{font-size:clamp(2.1rem,4.4vw,3.2rem);letter-spacing:-.015em}
       <p class="recu"><i>✓</i>Paiement reçu</p>
       <h1>Merci<span id="prenom"></span>&nbsp;! Votre livre vous attend</h1>
       <p class="chapo">Vous pouvez le lire tout de suite. Nous venons aussi de vous l’envoyer par e-mail, avec votre lien personnel, pour le retrouver quand vous voulez.</p>
-      <a class="grand" id="lire" href="#">📖 Ouvrir mon livre</a>
-      <div class="aussi"><a id="epub" href="#">Télécharger l’EPUB</a><a id="pdf" href="#">Télécharger le PDF</a></div>
+      <a class="grand" id="lire" href="#">📖 Lire mon livre maintenant</a>
+      <p class="astuce">Sur téléphone ou ordinateur, le plus simple est de lire en ligne.</p>
+      <div class="aussi"><a id="ios" class="cache" href="#">📚 Ajouter à Livres (iPhone)</a><a id="epub" href="#">Pour ma liseuse (Kobo, Kindle…)</a><a id="pdf" href="#">Pour imprimer</a></div>
+      <p class="aide cache" id="aideIos">Touchez « Télécharger », puis ouvrez le fichier et choisissez l’application <b>Livres</b>. Le livre restera dans votre bibliothèque.</p>
     </div>
   </div></section>
 
@@ -116,6 +120,10 @@ async function verifier(essai = 0) {
     $('lire').href = '/livre/lire?cle=' + k;
     $('epub').href = '/.netlify/functions/livre-fichier?cle=' + k + '&f=livre.epub';
     $('pdf').href = '/.netlify/functions/livre-fichier?cle=' + k + '&f=livre.pdf';
+    // iPhone / iPad : l'application Livres d'Apple ouvre directement le fichier liseuse
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      $('ios').href = $('epub').href; $('ios').classList.remove('cache'); $('aideIos').classList.remove('cache');
+    }
     montrer('pret');
   } catch { essai < 3 ? setTimeout(() => verifier(essai + 1), 2500) : montrer('souci'); }
 }

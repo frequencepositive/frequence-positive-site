@@ -34,9 +34,9 @@ ${p('Merci d’avoir choisi notre livre. Le voici, en avant-première : vous pou
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px"><tr><td align="center" bgcolor="#2f5a4c" style="background-color:#2f5a4c;border-radius:14px;padding:24px 16px">
 ${bouton(lien, 'Ouvrir mon livre', '#a07850')}
 <p style="margin:14px 0 0;font-family:Arial,sans-serif;font-size:13px;color:#dcebe4">Ce lien est à vous, pour toujours. Gardez ce mail.</p></td></tr></table>
-${p('Vous préférez votre liseuse ou le papier ?')}
-<p style="margin:0 0 22px;text-align:center">${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.epub`, 'Télécharger l’EPUB', '#3f7161')}${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.pdf`, 'Télécharger le PDF', '#3f7161')}</p>
-${p('L’EPUB s’ouvre sur les liseuses Kobo et les autres. Pour une Kindle, envoyez-le avec le service « Envoyer vers Kindle » d’Amazon.')}
+${p('Vous préférez une liseuse, ou le papier ?')}
+<p style="margin:0 0 22px;text-align:center">${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.epub`, 'Pour ma liseuse', '#3f7161')}${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.pdf`, 'Pour imprimer', '#3f7161')}</p>
+${p('Le fichier « liseuse » s’ouvre sur Kobo et les autres liseuses. Sur iPhone, choisissez l’application Livres. Pour une Kindle, envoyez-le avec le service « Envoyer vers Kindle » d’Amazon. Sur téléphone, le plus simple reste le bouton « Ouvrir mon livre ».')}
 ${p(`Votre <strong>cahier d’exercices</strong> vous attend ici : <a href="${SITE}/livre/cahier" style="color:#7b4a3a">frequence-positive.fr/livre/cahier</a>. Et les <strong>cinq séances audio</strong> s’ouvrent depuis le livre, à la fin des chapitres concernés.`)}
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px"><tr><td bgcolor="#efe5d8" style="background-color:#efe5d8;border-radius:14px;padding:18px 20px">
 <p style="margin:0;font-family:Arial,sans-serif;font-size:14.5px;color:#3D1F16;line-height:1.7">💡 <strong>Petit conseil :</strong> lisez les chapitres dans l’ordre, à votre rythme, et faites les exercices. C’est avec eux que vous aurez, à la fin, des phrases vraiment à vous.</p></td></tr></table>
