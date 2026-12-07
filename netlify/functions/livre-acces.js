@@ -27,7 +27,11 @@ const mail = (prenom, lien) => {
 <tr><td bgcolor="#2f5a4c" style="background-color:#2f5a4c;padding:34px 22px;text-align:center">
 <p style="margin:0 0 8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#f3c98b;font-family:Arial,sans-serif">✦ Fréquence Positive · Votre livre</p>
 <h1 style="margin:0;font-family:Georgia,serif;font-size:26px;font-weight:400;color:#f7f1e6;line-height:1.3">Tes affirmations positives, autrement</h1></td></tr>
-<tr><td align="center" bgcolor="#f5f0ea" style="padding:26px 20px 0;background-color:#f5f0ea"><img src="${SITE}/livre/couverture.jpg" width="160" alt="La couverture du livre" style="display:block;margin:0 auto;width:160px;height:auto;border:0;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.25)"></td></tr>
+<tr><td align="center" bgcolor="#f5f0ea" style="padding:26px 20px 0;background-color:#f5f0ea">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+<td style="vertical-align:bottom;padding-right:6px"><img src="${SITE}/livre/couverture.jpg" width="150" alt="La couverture du livre" style="display:block;width:150px;height:auto;border:0;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.25)"></td>
+<td style="vertical-align:bottom"><img src="${SITE}/emails/kiwi-joie-livre.png" width="130" alt="Kiwi, le panda de Fréquence Positive, qui saute de joie" style="display:block;width:130px;height:auto;border:0"></td>
+</tr></table></td></tr>
 <tr><td bgcolor="#f5f0ea" style="padding:28px 20px 24px;background-color:#f5f0ea">
 ${p(`Bonjour${prenom ? ' <strong>' + echapper(prenom) + '</strong>' : ''},`)}
 ${p('Merci d’avoir choisi notre livre. Le voici, en avant-première : vous pouvez le lire tout de suite, sur ordinateur, tablette ou téléphone.')}
@@ -36,8 +40,22 @@ ${bouton(lien, 'Ouvrir mon livre', '#a07850')}
 <p style="margin:14px 0 0;font-family:Arial,sans-serif;font-size:13px;color:#dcebe4">Ce lien est à vous, pour toujours. Gardez ce mail.</p></td></tr></table>
 ${p('Vous préférez une liseuse, ou le papier ?')}
 <p style="margin:0 0 22px;text-align:center">${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.epub`, 'Pour ma liseuse', '#3f7161')}${bouton(`${SITE}/.netlify/functions/livre-fichier?cle=${k}&f=livre.pdf`, 'Pour imprimer', '#3f7161')}</p>
-${p('Le fichier « liseuse » s’ouvre sur Kobo et les autres liseuses. Sur iPhone, choisissez l’application Livres. Pour une Kindle, envoyez-le avec le service « Envoyer vers Kindle » d’Amazon. Sur téléphone, le plus simple reste le bouton « Ouvrir mon livre ».')}
-${p(`Votre <strong>cahier d’exercices</strong> vous attend ici : <a href="${SITE}/livre/cahier" style="color:#7b4a3a">frequence-positive.fr/livre/cahier</a>. Et les <strong>cinq séances audio</strong> s’ouvrent depuis le livre, à la fin des chapitres concernés.`)}
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px">
+${[['📖', 'Sur téléphone ou ordinateur', 'le plus simple est le bouton « Ouvrir mon livre », plus haut.'],
+   ['📚', 'Sur une liseuse Kobo ou une autre', 'touchez « Pour ma liseuse ».'],
+   ['🍎', 'Sur iPhone', 'touchez « Pour ma liseuse », puis choisissez l’application Livres.'],
+   ['📘', 'Sur une Kindle', 'téléchargez le fichier « liseuse », puis envoyez-le avec le service « Envoyer vers Kindle » d’Amazon.']]
+  .map(([i, q, t]) => `<tr><td width="34" style="vertical-align:top;padding:9px 0;font-size:20px;line-height:1.3">${i}</td><td style="padding:9px 0;border-bottom:1px solid #e6dccf;font-family:Arial,sans-serif;font-size:14.5px;line-height:1.55;color:#2c2c2c"><strong>${q}</strong> : ${t}</td></tr>`).join('')}
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px"><tr><td bgcolor="#fbdcc3" style="background-color:#fbdcc3;border-radius:16px;padding:20px 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="96" style="vertical-align:middle;padding-right:14px"><img src="${SITE}/emails/kiwi-cahier.png" width="90" alt="Kiwi qui écrit sur son téléphone" style="display:block;width:90px;height:auto;border:0"></td>
+<td style="vertical-align:middle">
+<p style="margin:0 0 6px;font-family:Georgia,serif;font-size:19px;color:#3D1F16">✎ Votre cahier d’exercices, offert</p>
+<p style="margin:0 0 14px;font-family:Arial,sans-serif;font-size:14.5px;line-height:1.6;color:#5a3a2e">Tous les exercices du livre, à remplir en ligne ou à imprimer. C’est avec lui que vous écrirez vos propres phrases.</p>
+<a href="${SITE}/livre/cahier" style="display:inline-block;background-color:#7b4a3a;color:#ffffff;font-family:Arial,sans-serif;font-size:14.5px;font-weight:bold;text-decoration:none;padding:12px 24px;border-radius:50px">Ouvrir mon cahier</a>
+</td></tr></table></td></tr></table>
+${p('Les <strong>cinq séances audio</strong> s’ouvrent depuis le livre, à la fin des chapitres concernés. Installez-vous au calme, jamais en conduisant.')}
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px"><tr><td bgcolor="#efe5d8" style="background-color:#efe5d8;border-radius:14px;padding:18px 20px">
 <p style="margin:0;font-family:Arial,sans-serif;font-size:14.5px;color:#3D1F16;line-height:1.7">💡 <strong>Petit conseil :</strong> lisez les chapitres dans l’ordre, à votre rythme, et faites les exercices. C’est avec eux que vous aurez, à la fin, des phrases vraiment à vous.</p></td></tr></table>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px"><tr>
