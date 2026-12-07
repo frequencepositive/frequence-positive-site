@@ -6,18 +6,17 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Vos 3 questions · Application Fréquence Positive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root { --brun:#3D1F16; --terre:#7b4a3a; --or:#C8A882; --beige:#f5f0ea; --sable:#efe5d8; --texte:#2c2c2c; --bord:#e3d6c6; --bouton:#a07850; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--beige); color:var(--texte); font-family:'DM Sans', Arial, sans-serif; font-size:16px; line-height:1.6; }
+  body { margin:0; background:var(--beige); color:var(--texte); font-family:Figtree, Arial, sans-serif; font-size:16px; line-height:1.6; }
   header { background:var(--brun); color:#f0e8dd; text-align:center; padding:36px 16px 30px; }
   header .sur { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#f0e8dd; margin:0 0 8px; }
-  header h1 { font-family:'Cormorant Garamond', Georgia, serif; font-weight:600; font-size:32px; margin:0; line-height:1.2; color:#e3c08f; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+  header h1 { font-family:'Young Serif', Georgia, serif; font-weight:600; font-size:32px; margin:0; line-height:1.2; color:#e3c08f; text-shadow:0 2px 6px rgba(0,0,0,.5); }
   main { max-width:600px; margin:0 auto; padding:28px 16px 48px; }
   .kiwi { display:block; width:150px; max-width:45%; margin:0 auto 20px; border-radius:16px; }
   .q { background:#fff; border:1px solid var(--bord); border-radius:16px; padding:20px 18px; margin:0 0 18px; }
-  .q h2 { font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size:23px; color:var(--brun); margin:0 0 4px; line-height:1.25; }
+  .q h2 { font-family:'Young Serif', Georgia, serif; font-weight:500; font-size:23px; color:var(--brun); margin:0 0 4px; line-height:1.25; }
   .q .aide { font-size:14px; color:#7a6a60; margin:0 0 14px; }
   .puces { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
   .puces label { cursor:pointer; }
@@ -27,17 +26,24 @@
   .puces input:focus-visible + span { outline:2px solid var(--terre); outline-offset:2px; }
   textarea { width:100%; min-height:96px; padding:12px; border:1px solid var(--bord); border-radius:12px; font:inherit; background:var(--beige); resize:vertical; }
   textarea:focus { outline:2px solid var(--or); border-color:var(--or); }
-  button { display:block; width:100%; padding:16px; border:0; border-radius:50px; background:#e3c08f; color:var(--brun); font:700 17px 'DM Sans', Arial, sans-serif; cursor:pointer; margin-top:8px; }
+  button { display:block; width:100%; padding:16px; border:0; border-radius:50px; background:#e3c08f; color:var(--brun); font:700 17px Figtree, Arial, sans-serif; cursor:pointer; margin-top:8px; }
   button:disabled { opacity:.6; cursor:wait; }
   .piege { position:absolute; left:-9999px; }
   .merci { display:none; text-align:center; background:#fff; border:1px solid var(--bord); border-radius:16px; padding:32px 20px; }
-  .merci h2 { font-family:'Cormorant Garamond', Georgia, serif; font-weight:400; font-size:30px; color:var(--brun); margin:8px 0; }
+  .merci h2 { font-family:'Young Serif', Georgia, serif; font-weight:400; font-size:30px; color:var(--brun); margin:8px 0; }
   .cadeau { background:var(--sable); border-radius:14px; padding:16px; margin-top:18px; color:var(--brun); font-size:15px; }
   .erreur { display:none; color:#a03a2a; text-align:center; margin-top:10px; font-size:15px; }
   footer { text-align:center; font-size:12px; color:#9a8a80; padding:0 16px 30px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 <header>
   <p class="sur">✦ Application Fréquence Positive · Fin du test</p>
   <h1>Vos 3 petites questions</h1>
@@ -126,5 +132,10 @@
     }
   });
 </script>
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

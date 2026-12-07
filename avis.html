@@ -16,8 +16,15 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body style="margin:0; padding:0; background-color:#dce6e0; font-family: Georgia, serif;">
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#dce6e0;">
     <tr>
@@ -143,5 +150,10 @@
     }
   </script>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

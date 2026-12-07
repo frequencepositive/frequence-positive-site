@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une séance offerte · Fréquence Positive</title>
+<meta name="description" content="Recevez « Je suis assez », une séance d'affirmations de 5 minutes, à écouter tout de suite.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Figtree,system-ui,sans-serif;background:#E8F2ED;color:#3A2820;font-size:16px;line-height:1.6}
+  main{max-width:560px;margin:0 auto;padding:32px 20px 48px;text-align:center}
+  .marque{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7B4A3A;text-decoration:none}
+  .vignette{display:block;width:150px;height:150px;object-fit:contain;margin:22px auto 10px}
+  h1{font-family:'Young Serif',serif;font-weight:500;font-size:clamp(2rem,7vw,2.7rem);line-height:1.15;color:#3D1F16;margin-bottom:12px}
+  .sous{color:#6A5A52;margin-bottom:22px}
+  .carte{background:#fff;border:1px solid rgba(123,74,58,.16);border-radius:18px;padding:22px 20px;text-align:left}
+  label.champ{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+  input[type=text],input[type=email]{width:100%;margin-top:5px;padding:13px 14px;font:inherit;border:1px solid rgba(123,74,58,.3);border-radius:12px;background:#FBF7F0;color:inherit}
+  fieldset{border:0;margin-bottom:14px}
+  legend{font-size:14px;font-weight:600;margin-bottom:6px}
+  .choix{display:flex;gap:8px;flex-wrap:wrap}
+  .choix label{font-size:14px;border:1px solid rgba(123,74,58,.3);border-radius:999px;padding:8px 14px;cursor:pointer}
+  .choix input{margin-right:6px;accent-color:#7B4A3A}
+  .accord{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#6A5A52;margin:4px 0 18px;cursor:pointer}
+  .accord input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:#7B4A3A}
+  .btn{display:block;width:100%;border:0;border-radius:999px;background:#7B4A3A;color:#fff;font:inherit;font-weight:600;padding:15px;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:disabled{opacity:.6}
+  .petit{font-size:12.5px;color:#6A5A52;margin-top:12px}
+  .petit a{color:#7B4A3A}
+  .erreur{color:#A2463E;font-size:14px;margin-top:10px}
+  audio{width:100%;margin:6px 0 4px}
+  .suite{background:#FCEBD5;border:1px solid #F2D2A8;border-radius:18px;padding:22px 20px;margin-top:20px}
+  .suite h2{font-family:'Young Serif',serif;font-weight:600;font-size:1.55rem;color:#3D1F16;margin-bottom:6px;line-height:1.2}
+  .piege{position:absolute;left:-9999px}
+  .etape-titre{font-family:'Young Serif',serif;font-weight:600;font-size:1.35rem;color:#3D1F16;margin-bottom:8px}
+  .etapes{padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:#2c2c2c}
+  [hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
+</head>
+<body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
+<main>
+  <a class="marque" href="/">Fréquence Positive</a>
+  <img class="vignette" src="/emails/seance-offerte-confiance.webp" alt="" width="150" height="150">
+
+  <section id="etape-form">
+    <h1>Vous doutez de vous&nbsp;? Cinq minutes pour vous parler autrement.</h1>
+    <p class="sous">«&nbsp;Je suis assez&nbsp;» : une séance d'affirmations tirée de notre application, absente de YouTube. Elle est offerte : nous vous l'envoyons par e-mail.</p>
+    <form class="carte" id="formulaire">
+      <label class="champ">Prénom<input type="text" name="prenom" autocomplete="given-name" maxlength="60" required></label>
+      <label class="champ">Adresse e-mail<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+      <fieldset><legend>Votre téléphone</legend>
+        <div class="choix">
+          <label><input type="radio" name="telephone" value="Android">Android</label>
+          <label><input type="radio" name="telephone" value="iPhone">iPhone</label>
+          <label><input type="radio" name="telephone" value="Autre" checked>Je ne sais pas</label>
+        </div></fieldset>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input type="text" name="piege" tabindex="-1" autocomplete="off"></label>
+      <label class="accord"><input type="checkbox" name="accord"><span>J'accepte de recevoir par e-mail les nouveautés de Fréquence Positive et de l'application.</span></label>
+      <button class="btn" type="submit">Recevoir ma séance</button>
+      <p class="erreur" id="erreur" role="alert" hidden></p>
+      <p class="petit">Votre adresse sert à vous envoyer le lien de la séance. Sans la case cochée, vous ne recevrez rien d'autre. <a href="/confidentialite.html" target="_blank">Confidentialité</a></p>
+    </form>
+  </section>
+
+  <section id="etape-mail" hidden>
+    <h1>Votre séance est en route</h1>
+    <p class="sous">Nous venons de l'envoyer à <strong id="adresse"></strong>. Ouvrez le mail «&nbsp;Votre séance offerte : Je suis assez&nbsp;», puis touchez «&nbsp;Écouter la séance&nbsp;».</p>
+    <div class="carte">
+      <h2 class="etape-titre">Vous ne le voyez pas ?</h2>
+      <ol class="etapes">
+        <li>Attendez une minute ou deux.</li>
+        <li>Regardez dans vos <strong>spams</strong> (courrier indésirable) et, sur Gmail, dans l'onglet <strong>Promotions</strong>.</li>
+        <li>S'il y est, ouvrez-le et touchez <strong>«&nbsp;Ce n'est pas un spam&nbsp;»</strong> (ou déplacez-le dans la boîte de réception).</li>
+        <li>Ajoutez <strong>hello@frequence-positive.fr</strong> à vos contacts : nos prochains mails arriveront au bon endroit.</li>
+      </ol>
+      <p class="petit">Toujours rien ? Vérifiez l'adresse ci-dessus, ou <a href="" id="recommencer">recommencez avec une autre adresse</a>.</p>
+    </div>
+  </section>
+
+  <section id="etape-ecoute" hidden>
+    <h1>Je suis assez</h1>
+    <p class="sous">Installez-vous au calme, avec un casque si vous en avez un. Répétez les phrases dans votre tête, à votre rythme.</p>
+    <div class="carte">
+      <audio controls preload="none" controlsList="nodownload" src="/audio/je-suis-assez.mp3"></audio>
+      <p class="petit">5 minutes, avec la voix de Max (voix de synthèse). Ne pas écouter en conduisant.</p>
+    </div>
+    <div class="suite">
+      <!-- À publier seulement quand l'appli est visible sur Google Play (Denis, 30/11/2026) -->
+      <h2>La suite est dans l'application</h2>
+      <p>Des séances pour chaque moment, avec la voix de Max ou la vôtre. Disponible sur Google Play ; la version iPhone viendra ensuite.</p>
+      <a class="btn" style="margin-top:14px" href="https://play.google.com/store/apps/details?id=fr.frequencepositive.appli">Essayer l'application 7 jours</a>
+      <p class="petit">Essai gratuit de 7 jours, puis 3,99 € par mois ou 29,90 € par an (prix de lancement). Annulable à tout moment dans Google Play.</p>
+    </div>
+    <p class="petit">Cette séance est un outil de bien-être. Elle ne remplace pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  function ecoute() {
+    $('etape-form').hidden = true;
+    $('etape-ecoute').hidden = false;
+    scrollTo(0, 0);
+  }
+  if (new URLSearchParams(location.search).has('ecoute')) ecoute();
+  $('recommencer').addEventListener('click', (e) => { e.preventDefault(); $('etape-mail').hidden = true; $('etape-form').hidden = false; });
+  $('formulaire').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target), b = e.target.querySelector('button');
+    $('erreur').hidden = true;
+    b.disabled = true;
+    try {
+      const r = await fetch('/.netlify/functions/seance-offerte', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prenom: f.get('prenom'), email: f.get('email'), telephone: f.get('telephone'), accord: f.get('accord') === 'on', piege: f.get('piege'), source: new URLSearchParams(location.search).get('source') || 'direct' }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      $('adresse').textContent = f.get('email');
+      $('etape-form').hidden = true;
+      $('etape-mail').hidden = false;
+      scrollTo(0, 0);
+    } catch {
+      $('erreur').textContent = 'L’envoi n’a pas marché. Vérifiez votre adresse et votre connexion, puis réessayez.';
+      $('erreur').hidden = false;
+    }
+    b.disabled = false;
+  });
+</script>
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
+</body>
+</html>

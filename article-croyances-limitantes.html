@@ -16,8 +16,6 @@
 <meta name="description" content="Tu bloques sans savoir pourquoi ? Découvre comment repérer tes croyances limitantes avec douceur, sans culpabilité — à ton rythme.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -42,7 +40,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: Figtree, system-ui, sans-serif;
   background: var(--green-bg);
   color: var(--text-main);
   overflow-x: hidden;
@@ -72,7 +70,7 @@ nav {
   border-bottom: 1px solid rgba(123,74,58,0.12);
 }
 .nav-logo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.15rem;
   font-weight: 500;
   color: var(--brown);
@@ -128,7 +126,7 @@ nav {
   animation: fadeDown 0.7s ease both;
 }
 .article-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: clamp(2rem, 5.5vw, 3.6rem);
   font-weight: 400;
   line-height: 1.18;
@@ -223,7 +221,7 @@ nav {
 
 /* Titres H2 */
 .article-body h2 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: clamp(1.5rem, 3.5vw, 2.1rem);
   font-weight: 500;
   color: var(--text-main);
@@ -244,7 +242,7 @@ nav {
 
 /* Titres H3 */
 .article-body h3 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--brown);
@@ -299,7 +297,7 @@ nav {
   border-radius: 0 12px 12px 0;
   padding: 22px 28px;
   margin: 32px 0;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.25rem;
   font-style: italic;
   color: var(--brown-dark);
@@ -361,7 +359,7 @@ nav {
 }
 .cta-icon { font-size: 2.2rem; margin-bottom: 16px; }
 .cta-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.9rem;
   font-weight: 400;
   color: var(--text-main);
@@ -417,7 +415,7 @@ nav {
 }
 .yt-inner.single { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
 .yt-bloc-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--text-main);
@@ -438,7 +436,7 @@ nav {
 .yt-logo { margin-bottom: 12px; }
 .yt-logo svg { width: 52px; height: 36px; }
 .yt-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--text-main);
@@ -493,7 +491,7 @@ nav {
   margin-bottom: 6px;
 }
 .prog-card-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.3rem;
   font-weight: 500;
   color: var(--text-main);
@@ -602,7 +600,7 @@ nav {
   margin-bottom: 6px;
 }
 .article-nav-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Young Serif', serif;
   font-size: 1.05rem;
   color: var(--text-main);
   line-height: 1.3;
@@ -648,8 +646,15 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 <canvas id="waveCanvas"></canvas>
 
@@ -850,7 +855,7 @@ footer a:hover { color: rgba(255,255,255,0.9); }
   <div style="background:linear-gradient(135deg,rgba(123,74,58,0.07),rgba(74,122,106,0.07));border:1px solid rgba(123,74,58,0.18);border-radius:18px;padding:28px 32px;margin:36px 0;text-align:center;backdrop-filter:blur(10px);position:relative;overflow:hidden;">
     <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(123,74,58,0.45),transparent);"></div>
     <div style="font-size:1.5rem;margin-bottom:10px;">✦</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text-main);line-height:1.3;margin-bottom:8px;">
+    <p style="font-family:'Young Serif',serif;font-size:1.35rem;font-weight:400;color:var(--text-main);line-height:1.3;margin-bottom:8px;">
       Et si tu entendais d'autres mots, <em style="font-style:italic;color:var(--brown)">avec ton prénom dedans ?</em>
     </p>
     <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:20px;">
@@ -883,7 +888,7 @@ footer a:hover { color: rgba(255,255,255,0.9); }
   <div style="background:rgba(255,255,255,0.70);border:1px solid rgba(123,74,58,0.22);border-radius:20px;padding:36px 40px;backdrop-filter:blur(10px);box-shadow:0 4px 32px rgba(123,74,58,0.07);position:relative;overflow:hidden;">
     <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(123,74,58,0.5),transparent);"></div>
     <div style="font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#7B4A3A;margin-bottom:14px;text-align:center;">📖 Guide gratuit</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:400;line-height:1.3;color:#3A2820;margin-bottom:14px;text-align:center;">
+    <p style="font-family:'Young Serif',serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:400;line-height:1.3;color:#3A2820;margin-bottom:14px;text-align:center;">
       Tu veux des phrases pour <em style="color:#7B4A3A;">te parler avec plus de douceur ?</em>
     </p>
     <p style="font-size:15px;line-height:1.75;color:#6A5A52;font-weight:300;margin-bottom:24px;text-align:center;">
@@ -985,5 +990,10 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 })();
 </script>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

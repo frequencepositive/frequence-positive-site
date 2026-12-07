@@ -1,0 +1,110 @@
+/* Fréquence Positive : habillage commun des pages du site, aux couleurs du nouvel accueil (Denis, 03/12/2026).
+   Accueil = modele-claude.html (index). Les autres pages chargent ce fichier : menu, bas de page, textes, formulaires. */
+:root{--encre:#33241d;--doux:#6d5b50;--aube:#fbdcc3;--creme:#fbf7f0;--menthe:#e6f1eb;--sauge:#3f7161;--sauge2:#2f5a4c;--brun:#7b4a3a;--trait:rgba(51,36,29,.14);
+  /* anciens noms encore utilisés dans les pages (styles en ligne) */
+  --brown:#7b4a3a;--text:#33241d;--text-muted:#6d5b50;--gold:#2f5a4c;--card-border:rgba(51,36,29,.14);--radius:18px;--radius-sm:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--encre);background:var(--creme);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+img{max-width:100%}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--brun);outline-offset:3px;border-radius:6px}
+.hidden{display:none!important}
+
+/* Menu du haut (comme l'accueil) */
+.barre{position:sticky;top:0;z-index:20;background:rgba(251,220,195,.92);backdrop-filter:blur(10px)}
+.barre .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Young Serif',serif;font-size:18px;white-space:nowrap}
+.logo img{width:34px;height:34px}
+.menu{display:flex;gap:26px;align-items:center;font-size:15.5px;font-weight:500}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu .btn-menu{background:var(--sauge2);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600}
+.menu .btn-menu:hover{text-decoration:none;background:#234439}
+.ouvre{display:none;position:relative}
+.ouvre summary{list-style:none;cursor:pointer;font-weight:600;padding:10px 4px}
+.ouvre summary::-webkit-details-marker{display:none}
+.ouvre div{position:absolute;right:0;top:48px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 20px 44px -14px rgba(51,36,29,.4);min-width:220px}
+.ouvre div a{display:block;padding:12px 14px;text-decoration:none;font-weight:500}
+
+/* Bas de page (comme l'accueil) */
+.pied{background:var(--encre);color:#e8dccf;padding:52px 0;font-size:.95rem;margin-top:72px}
+.pied .in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.pied nav{display:flex;gap:22px;flex-wrap:wrap}
+.pied p{max-width:34em;opacity:.8}
+
+/* En-tête des pages intérieures */
+.tete{background:linear-gradient(#fbdcc3,#fbe9d8 60%,var(--creme));padding:56px 0 40px;text-align:center}
+.tete .surtitre{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brun);font-weight:600;margin-bottom:12px}
+.tete h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:18em;margin:0 auto}
+.tete h1 em{font-style:normal;color:var(--sauge2)}
+.tete .chapo{color:var(--doux);font-size:1.1rem;max-width:34em;margin:16px auto 0}
+
+/* Parcours de commande en étapes (la-seance, le-programme, commander…) */
+.container{max-width:760px;margin:0 auto;padding:8px 24px 0}
+.progress-bar-wrap{height:8px;background:rgba(47,90,76,.14);border-radius:99px;overflow:hidden;max-width:400px;margin:28px auto 0}
+.progress-bar{height:100%;background:var(--sauge2);border-radius:99px;transition:width .5s}
+.progress-label{font-size:13px;color:var(--doux);margin-top:8px}
+.step{display:none}
+.step.active{display:block;animation:monte .4s ease both}
+@keyframes monte{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.section-header{margin:28px 0 24px}
+.section-tag{display:inline-block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--sauge2);background:var(--menthe);padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.section-header h2{font-size:clamp(1.6rem,3.4vw,2.1rem)}
+.section-header h2 em{font-style:normal;color:var(--brun)!important}
+.section-header p{color:var(--doux);margin-top:10px}
+.field{margin-bottom:26px}
+.field>label,.sub-question>label{display:block;font-weight:600;margin-bottom:12px;font-size:16px}
+.radio-group{display:flex;flex-direction:column;gap:10px}
+.radio-option{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1.5px solid var(--trait);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.radio-option:hover{border-color:rgba(47,90,76,.45)}
+.radio-option.selected{border-color:var(--sauge2);background:var(--menthe)}
+.radio-option input[type=radio]{display:none}
+.radio-letter{width:28px;height:28px;flex:none;border-radius:8px;border:1.5px solid var(--trait);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--doux);background:var(--creme)}
+.radio-option.selected .radio-letter{background:var(--sauge2);border-color:var(--sauge2);color:#fff}
+.radio-content{flex:1;min-width:0}
+.radio-title{font-weight:600}
+.radio-desc{font-size:14.5px;color:var(--doux);margin-top:3px}
+.price-badge{display:inline-block;background:var(--sauge2);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.price-badge-programme{background:var(--brun)}
+.radio-option-programme{border-color:rgba(123,74,58,.35)}
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.domain-chip{background:#fff;border:1.5px solid var(--trait);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:500;font-size:15px;transition:border-color .2s,background .2s}
+.domain-chip:hover{border-color:rgba(47,90,76,.45)}
+.domain-chip.selected{border-color:var(--sauge2);background:var(--menthe)}
+.domain-chip-featured{grid-column:1/-1;text-align:center;border-style:dashed;border-color:var(--brun);color:var(--brun);font-weight:600}
+.sub-question{margin-top:22px}
+.text-input,textarea.text-input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--trait);background:#fff;color:var(--encre)}
+.text-input:focus{outline:none;border-color:var(--sauge2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nav-buttons{display:flex;justify-content:space-between;gap:12px;margin:34px 0 8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border:none;cursor:pointer;border-radius:14px;padding:15px 24px;font-size:16px;text-decoration:none;display:inline-block}
+.btn-primary,.btn-submit{background:var(--sauge2);color:#fff}
+.btn-primary:hover,.btn-submit:hover{background:#234439}
+.btn-submit{flex:1;min-width:220px;font-size:17px}
+.btn-submit:disabled{opacity:.6;cursor:wait}
+.btn-secondary{background:transparent;color:var(--sauge2);border:1.5px solid rgba(47,90,76,.4)}
+.tip-box{background:var(--menthe);border-radius:16px;padding:16px 18px;font-size:15px;margin-bottom:22px}
+.recap-card{background:#fff;border:1.5px solid var(--trait);border-radius:18px;padding:20px 22px;margin-bottom:26px}
+.recap-header{font-family:'Young Serif',serif;font-size:1.25rem;margin-bottom:12px}
+.recap-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--trait);font-size:15px}
+.recap-label{color:var(--doux)}
+.recap-value{font-weight:600;text-align:right}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.total-label{font-weight:600}
+.total-price{font-family:'Young Serif',serif;font-size:1.6rem;color:var(--sauge2)}
+.security-note{text-align:center;font-size:13px;color:var(--doux);margin-top:12px}
+
+/* Textes (pages légales, FAQ, articles) */
+.texte{max-width:760px;margin:0 auto;padding:8px 24px 0}
+.texte h2{font-size:1.6rem;margin:36px 0 12px}
+.texte h3{font-size:1.2rem;margin:26px 0 8px}
+.texte p,.texte li{margin-bottom:12px}
+.texte ul,.texte ol{padding-left:22px}
+
+@media(max-width:860px){.menu>a:not(.btn-menu){display:none}.ouvre{display:block}.menu{gap:14px}}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}.nav-buttons .btn{flex:1}}
+@media(max-width:480px){.in,.container,.texte{padding-left:20px;padding-right:20px}.menu .btn-menu{padding:9px 14px;font-size:14.5px}.logo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

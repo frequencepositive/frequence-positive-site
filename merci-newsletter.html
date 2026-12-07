@@ -13,7 +13,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Bienvenue dans la communauté Fréquence Positive. Vous recevrez chaque semaine nos affirmations et conseils par email.">
 <title>Bienvenue dans la communauté — Fréquence Positive</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,7 +30,7 @@
   }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     background: var(--green-bg);
     color: var(--text);
     min-height: 100vh;
@@ -106,7 +105,7 @@
   }
 
   h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 300;
     line-height: 1.15;
@@ -139,7 +138,7 @@
   }
 
   .spam-card-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 1.3rem;
     font-weight: 400;
     color: #3D1F16;
@@ -223,8 +222,16 @@
     opacity: 0.7;
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
+<style>header.barre{margin:-40px -20px 0!important;width:calc(100% + 40px)!important}footer.pied{margin:72px -20px -40px!important;width:calc(100% + 40px)!important}</style>
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 <div class="waves-bg">
   <div class="wave-ring"></div>
@@ -301,5 +308,10 @@
   </p>
 </footer>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

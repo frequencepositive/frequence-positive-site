@@ -1,0 +1,51 @@
+/* Fréquence Positive : pages de l'ancien site dont on garde la mise en page (FAQ, commande, blog, pages légales…),
+   repeintes aux couleurs du nouvel accueil (Denis, 03/12/2026). Chargé APRÈS les anciens styles de la page.
+   Le menu du haut et le bas de page viennent de fp-site.css (classes .barre, .menu, .ouvre, .pied, .logo). */
+:root{--encre:#33241d;--doux:#6d5b50;--aube:#fbdcc3;--creme:#fbf7f0;--menthe:#e6f1eb;--sauge:#3f7161;--sauge2:#2f5a4c;--brun:#7b4a3a;--trait:rgba(51,36,29,.14);
+  /* anciens noms des pages, ramenés aux couleurs de l'accueil */
+  --green-bg:#fbf7f0;--green-bg2:#fbe9d8;--brown-ultra:#33241d;--text-main:#33241d;--text:#33241d;--text-muted:#6d5b50;--cream:#fbf7f0;--card-bg:#fff;--card-border:rgba(51,36,29,.14)}
+body{font-family:Figtree,system-ui,sans-serif!important;background:var(--creme)!important;color:var(--encre)}
+h1,h2,h3,h4,.faq-category-title,.version h3,.offre h3,.prix,.recap-header{font-family:'Young Serif',Georgia,serif!important;font-weight:400!important}
+h1 em,h2 em,h3 em,.faq-category-title em{font-style:normal!important;color:var(--sauge2)!important}
+/* Ancien en-tête : plus de vagues ni de gros logo, fond de l'accueil */
+.waves-container,.hero-logo{display:none!important}
+.hero{background:linear-gradient(#fbdcc3,#fbe9d8 60%,var(--creme))!important;min-height:0!important;padding-top:56px!important;padding-bottom:48px!important}
+.eyebrow,.hero-tag,.section-tag,.cta-section-tag{background:var(--menthe)!important;border:none!important;color:var(--sauge2)!important;font-weight:600!important}
+/* Boutons : verts comme l'accueil */
+a.btn:not(.btn-ghost),.hero-btn,.cta-big-btn,.nav-cta,.btn-primary,.btn-submit{background:var(--sauge2)!important;color:#fff!important;border-radius:14px!important}
+a.btn:not(.btn-ghost):hover,.hero-btn:hover,.cta-big-btn:hover,.btn-primary:hover,.btn-submit:hover{background:#234439!important}
+.btn-ghost,.btn-secondary{border-color:rgba(47,90,76,.45)!important;color:var(--sauge2)!important;border-radius:14px!important}
+/* Ancien menu et ancien bas de page remplacés par ceux de l'accueil */
+body>nav:not(.menu),body>footer:not(.pied){display:none!important}
+
+/* Menu du haut et bas de page de l'accueil : protégés des règles générales des anciennes pages (nav{…}, header{…}, footer{…}) */
+header.barre,header.barre *,footer.pied,footer.pied *{box-sizing:border-box}
+header.barre{position:sticky!important;top:0;left:auto;right:auto;padding:0!important;margin:0!important;border:0!important;text-align:left!important;min-height:0!important;width:auto!important}
+header.barre nav.menu,footer.pied nav{position:static!important;padding:0!important;margin:0!important;background:none!important;backdrop-filter:none!important;border:0!important;width:auto!important;z-index:auto!important}
+footer.pied{border:0!important}
+/* pages dont le corps est centré (merci, confirmation) : menu et bas de page sur toute la largeur */
+header.barre,footer.pied{align-self:stretch!important;width:100%!important;max-width:none!important;flex:none!important}
+.barre{position:sticky;top:0;z-index:50;background:rgba(251,220,195,.92);backdrop-filter:blur(10px)}
+.barre .in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.barre .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Young Serif',serif;font-size:18px;white-space:nowrap;color:var(--encre)}
+.barre .logo img{width:34px;height:34px}
+.barre .menu{display:flex;gap:26px;align-items:center;font-size:15.5px;font-weight:500;font-family:Figtree,system-ui,sans-serif}
+.barre .menu a{text-decoration:none;color:var(--encre)}
+.barre .menu a:hover{text-decoration:underline;text-underline-offset:6px}
+.barre .menu .btn-menu{background:var(--sauge2);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600}
+.barre .menu .btn-menu:hover{text-decoration:none;background:#234439}
+.barre .ouvre{display:none;position:relative}
+.barre .ouvre summary{list-style:none;cursor:pointer;font-weight:600;padding:10px 4px}
+.barre .ouvre summary::-webkit-details-marker{display:none}
+.barre .ouvre div{position:absolute;right:0;top:48px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 20px 44px -14px rgba(51,36,29,.4);min-width:220px}
+.barre .ouvre div a{display:block;padding:12px 14px}
+.pied{background:var(--encre);color:#e8dccf;padding:52px 0;font-size:.95rem;margin-top:72px;font-family:Figtree,system-ui,sans-serif;text-align:left}
+.pied .in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.pied nav{display:flex;gap:22px;flex-wrap:wrap}
+.pied a{color:#e8dccf}
+.pied p{max-width:34em;opacity:.8;margin:0}
+@media(max-width:860px){.barre .menu>a:not(.btn-menu){display:none}.barre .ouvre{display:block}.barre .menu{gap:14px}}
+@media(max-width:480px){.barre .in,.pied .in{padding:0 20px}.barre .menu .btn-menu{padding:9px 14px;font-size:14.5px}.barre .logo{font-size:16px}}
+
+/* Page de confirmation : plus de grand mandala flou en fond (Denis, 03/12/2026) */
+.main-content{background:none!important;padding-top:56px!important}

@@ -17,7 +17,6 @@
 <meta name="description" content="Offre réservée aux personnes qui ont reçu le guide gratuit Fréquence Positive : votre séance audio personnalisée en trois versions à 39,90 € au lieu de 49,90 €.">
 <meta name="robots" content="noindex, nofollow">
 <title>Offre guide · Fréquence Positive</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -44,7 +43,7 @@
   }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     background: var(--green-bg);
     color: var(--text);
     min-height: 100vh;
@@ -92,7 +91,7 @@
   }
 
   .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(2rem, 5vw, 3.8rem);
     font-weight: 300;
     line-height: 1.1;
@@ -225,7 +224,7 @@
   }
 
   .section-header h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(1.6rem, 4vw, 2.2rem);
     font-weight: 300;
     color: #3D1F16;
@@ -266,7 +265,7 @@
     padding: 12px 16px;
     border: 1px solid rgba(123,74,58,0.22);
     border-radius: var(--radius-sm);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     font-size: 15px;
     color: var(--text);
     background: rgba(255,255,255,0.60);
@@ -572,7 +571,7 @@
   .recap-header {
     padding: 20px 24px;
     border-bottom: 1px solid rgba(123,74,58,0.14);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 20px;
     font-weight: 400;
     color: #3D1F16;
@@ -617,7 +616,7 @@
   }
 
   .total-price {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 32px;
     font-weight: 300;
     color: var(--brown);
@@ -634,7 +633,7 @@
   .btn {
     padding: 14px 28px;
     border-radius: 100px;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -722,13 +721,20 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- BANDEAU OFFRE GUIDE (copie de la page Ambassadeur, Denis 29/10/2026) -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<div style="background: linear-gradient(135deg, #7B4A3A 0%, #5A3028 100%); color: #fff; padding: 18px 20px; text-align: center; font-family: 'DM Sans', Arial, sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,0.15); position: relative; z-index: 100;">
+<div style="background: linear-gradient(135deg, #7B4A3A 0%, #5A3028 100%); color: #fff; padding: 18px 20px; text-align: center; font-family: Figtree, Arial, sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,0.15); position: relative; z-index: 100;">
   <div style="max-width: 720px; margin: 0 auto;">
     <p id="bandeau-tagline" style="margin: 0 0 6px 0; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85;">🎁 Offre réservée aux lecteurs du guide</p>
     <p id="bandeau-prix-ligne" style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5;">Votre séance — <span style="font-size: 17px;">39,90 €</span> <span style="font-size: 12px; opacity: 0.7; text-decoration: line-through; margin-left: 4px;">49,90 €</span> <span style="font-weight:400;">· en trois versions</span></p>
@@ -762,7 +768,7 @@
 
 <!-- ══ CE QUE VOUS RECEVEZ : les trois versions (pour qui ne connaît pas encore le site) ══ -->
 <style>
-  .fp-versions { max-width: 760px; margin: 36px auto 8px; padding: 0 20px; font-family: 'DM Sans', Arial, sans-serif; }
+  .fp-versions { max-width: 760px; margin: 36px auto 8px; padding: 0 20px; font-family: Figtree, Arial, sans-serif; }
   .fp-versions h2 { font-family: Georgia, serif; font-weight: 400; color: #3D1F16; text-align: center; font-size: 26px; margin: 0 0 10px; }
   .fp-versions h2 em { color: #7B4A3A; }
   .fp-versions .intro { text-align: center; color: #6A5A52; font-size: 15px; line-height: 1.65; margin: 0 auto 24px; max-width: 600px; }
@@ -1660,5 +1666,10 @@ async function submitForm() {
 // Une seule formule : la séance est choisie d'office
 (function() { const el = document.getElementById('offre-seance'); if (el) selectOffre(el, 'Votre séance', 39.9); })();
 </script>
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

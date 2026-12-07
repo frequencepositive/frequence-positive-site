@@ -17,7 +17,6 @@
 <title>Votre séance d'affirmations personnalisée · Fréquence Positive</title>
 <meta name="description" content="Des affirmations écrites pour votre situation, avec votre prénom, lues par Max ou Sandra. Livrée sous 7 jours par email">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -45,7 +44,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     background: var(--green-bg);
     color: var(--text-main);
     font-size: 16px;
@@ -118,7 +117,7 @@
     font-weight: 500;
   }
   h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(2.1rem, 5vw, 3.4rem);
     font-weight: 400;
     line-height: 1.16;
@@ -141,7 +140,7 @@
     display: inline-block;
     background: var(--brown);
     color: #fff;
-    font-family: 'DM Sans', sans-serif;
+    font-family: Figtree, sans-serif;
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -163,7 +162,7 @@
   /* ---------- SECTIONS ---------- */
   section { padding: 56px 0; }
   h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(1.6rem, 3.4vw, 2.3rem);
     font-weight: 400;
     color: var(--brown-ultra);
@@ -218,7 +217,7 @@
     background: var(--cream);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 21px;
     font-style: italic;
     line-height: 1.55;
@@ -250,7 +249,7 @@
     flex-direction: column;
   }
   .version h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 23px;
     font-weight: 500;
     color: var(--brown-ultra);
@@ -271,7 +270,7 @@
     list-style: none;
     cursor: pointer;
     padding: 18px 0;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 18px;
     font-weight: 500;
     color: var(--brown-ultra);
@@ -312,14 +311,14 @@
     border-radius: 50px;
   }
   .offre h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 27px;
     font-weight: 500;
     color: var(--brown-ultra);
     margin-bottom: 4px;
   }
   .prix {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 34px;
     line-height: 1.1;
     color: var(--brown);
@@ -418,8 +417,15 @@
     * { transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 
 <!-- ===================== HERO ===================== -->
@@ -695,5 +701,10 @@
   </div>
 </footer>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

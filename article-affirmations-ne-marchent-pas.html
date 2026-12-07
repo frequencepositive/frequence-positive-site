@@ -15,8 +15,6 @@
 <meta name="description" content="Tu répètes tes affirmations mais rien ne bouge ? Découvre pourquoi certaines sonnent faux et comment les reformuler pour qu'elles te ressemblent vraiment">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -41,7 +39,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: Figtree, system-ui, sans-serif;
   background: var(--green-bg);
   color: var(--text-main);
   overflow-x: hidden;
@@ -55,7 +53,7 @@ nav {
   background: rgba(200,221,208,0.88); backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(123,74,58,0.12);
 }
-.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; color: var(--brown); letter-spacing: 0.06em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo { font-family: 'Young Serif', serif; font-size: 1.15rem; font-weight: 500; color: var(--brown); letter-spacing: 0.06em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .nav-links { display: flex; align-items: center; gap: 32px; }
 .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s; }
 .nav-links a:hover { color: var(--brown); }
@@ -64,7 +62,7 @@ nav {
 
 .article-hero { position: relative; z-index: 1; padding: 140px 24px 64px; text-align: center; max-width: 780px; margin: 0 auto; }
 .article-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(123,74,58,0.1); border: 1px solid rgba(123,74,58,0.22); border-radius: 50px; padding: 6px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brown); margin-bottom: 28px; animation: fadeDown 0.7s ease both; }
-.article-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 400; line-height: 1.18; color: var(--text-main); margin-bottom: 22px; animation: fadeDown 0.8s 0.08s ease both; }
+.article-title { font-family: 'Young Serif', serif; font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 400; line-height: 1.18; color: var(--text-main); margin-bottom: 22px; animation: fadeDown 0.8s 0.08s ease both; }
 .article-title em { font-style: italic; color: var(--brown); }
 .article-meta { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 12px; color: var(--text-light); letter-spacing: 0.05em; margin-bottom: 48px; animation: fadeDown 0.8s 0.15s ease both; }
 .article-meta span { display: flex; align-items: center; gap: 6px; }
@@ -82,9 +80,9 @@ nav {
 .article-body p strong { color: var(--text-main); font-weight: 500; }
 .article-body p em { font-style: italic; color: var(--brown-light); }
 
-.article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 500; color: var(--text-main); margin: 56px 0 18px; line-height: 1.25; position: relative; padding-left: 20px; }
+.article-body h2 { font-family: 'Young Serif', serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 500; color: var(--text-main); margin: 56px 0 18px; line-height: 1.25; position: relative; padding-left: 20px; }
 .article-body h2::before { content: ''; position: absolute; left: 0; top: 8px; width: 3px; height: calc(100% - 8px); background: linear-gradient(to bottom, var(--brown), var(--brown-light)); border-radius: 2px; }
-.article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--brown); margin: 36px 0 12px; letter-spacing: 0.02em; }
+.article-body h3 { font-family: 'Young Serif', serif; font-size: 1.25rem; font-weight: 500; color: var(--brown); margin: 36px 0 12px; letter-spacing: 0.02em; }
 
 .article-body ul, .article-body ol { margin: 0 0 22px 0; padding-left: 0; list-style: none; }
 .article-body ul li, .article-body ol li { font-size: 15.5px; line-height: 1.8; color: var(--text-muted); margin-bottom: 10px; padding-left: 26px; position: relative; }
@@ -92,7 +90,7 @@ nav {
 .article-body ol { counter-reset: ol-counter; }
 .article-body ol li::before { content: counter(ol-counter); counter-increment: ol-counter; position: absolute; left: 0; width: 18px; height: 18px; background: var(--brown); color: white; border-radius: 50%; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; top: 3px; }
 
-.article-body blockquote { background: rgba(123,74,58,0.06); border-left: 3px solid var(--brown); border-radius: 0 12px 12px 0; padding: 22px 28px; margin: 32px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; color: var(--brown-dark); line-height: 1.65; }
+.article-body blockquote { background: rgba(123,74,58,0.06); border-left: 3px solid var(--brown); border-radius: 0 12px 12px 0; padding: 22px 28px; margin: 32px 0; font-family: 'Young Serif', serif; font-size: 1.25rem; font-style: italic; color: var(--brown-dark); line-height: 1.65; }
 
 .encadre { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 28px 32px; margin: 36px 0; backdrop-filter: blur(8px); position: relative; }
 .encadre-label { position: absolute; top: -12px; left: 24px; background: var(--brown); color: white; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 14px; border-radius: 50px; }
@@ -103,7 +101,7 @@ nav {
 .cta-card { background: linear-gradient(135deg, rgba(123,74,58,0.08), rgba(74,122,106,0.08)); border: 1px solid var(--card-border); border-radius: 24px; padding: 48px 44px; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
 .cta-card::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 200px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--brown-light), transparent); }
 .cta-icon { font-size: 2.2rem; margin-bottom: 16px; }
-.cta-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; color: var(--text-main); margin-bottom: 12px; line-height: 1.25; }
+.cta-title { font-family: 'Young Serif', serif; font-size: 1.9rem; font-weight: 400; color: var(--text-main); margin-bottom: 12px; line-height: 1.25; }
 .cta-title em { font-style: italic; color: var(--brown); }
 .cta-text { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
 .cta-btn { display: inline-block; background: linear-gradient(135deg, var(--brown-dark), var(--brown), var(--brown-light)); color: white; text-decoration: none; padding: 16px 40px; border-radius: 50px; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; box-shadow: 0 4px 20px rgba(123,74,58,0.3); transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s; }
@@ -112,12 +110,12 @@ nav {
 .yt-bloc { position: relative; z-index: 1; max-width: 720px; margin: 0 auto 48px; padding: 0 24px; }
 .yt-inner { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 36px 40px; backdrop-filter: blur(10px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .yt-inner.single { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-.yt-bloc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--text-main); text-align: center; margin-bottom: 28px; letter-spacing: 0.04em; }
+.yt-bloc-title { font-family: 'Young Serif', serif; font-size: 1.1rem; font-weight: 500; color: var(--text-main); text-align: center; margin-bottom: 28px; letter-spacing: 0.04em; }
 .yt-card { background: rgba(255,255,255,0.5); border: 1px solid rgba(123,74,58,0.12); border-radius: 14px; padding: 22px 24px; text-align: center; transition: border-color 0.2s, transform 0.15s; }
 .yt-card:hover { border-color: rgba(123,74,58,0.3); transform: translateY(-2px); }
 .yt-logo { margin-bottom: 12px; }
 .yt-logo svg { width: 52px; height: 36px; }
-.yt-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 500; color: var(--text-main); margin-bottom: 6px; }
+.yt-name { font-family: 'Young Serif', serif; font-size: 1.05rem; font-weight: 500; color: var(--text-main); margin-bottom: 6px; }
 .yt-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
 .yt-btn { display: inline-block; background: var(--brown); color: white; text-decoration: none; padding: 9px 22px; border-radius: 50px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.15s; }
 .yt-btn:hover { background: var(--brown-dark); transform: translateY(-1px); }
@@ -127,7 +125,7 @@ nav {
 .prog-card-icon { font-size: 2.4rem; flex-shrink: 0; }
 .prog-card-body { flex: 1; }
 .prog-card-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-dark); font-weight: 600; margin-bottom: 6px; }
-.prog-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: var(--text-main); margin-bottom: 6px; line-height: 1.3; }
+.prog-card-title { font-family: 'Young Serif', serif; font-size: 1.3rem; font-weight: 500; color: var(--text-main); margin-bottom: 6px; line-height: 1.3; }
 .prog-card-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 .prog-card-btn { display: inline-block; background: linear-gradient(135deg, var(--green-dark), var(--green-deep)); color: white; text-decoration: none; padding: 12px 28px; border-radius: 50px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; white-space: nowrap; flex-shrink: 0; transition: opacity 0.2s, transform 0.15s; box-shadow: 0 3px 14px rgba(74,122,106,0.28); }
 .prog-card-btn:hover { opacity: 0.9; transform: translateY(-1px); }
@@ -143,7 +141,7 @@ nav {
 .article-nav a { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px 24px; text-decoration: none; transition: border-color 0.2s, transform 0.15s; backdrop-filter: blur(8px); }
 .article-nav a:hover { border-color: rgba(123,74,58,0.35); transform: translateY(-2px); }
 .article-nav-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
-.article-nav-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text-main); line-height: 1.3; }
+.article-nav-title { font-family: 'Young Serif', serif; font-size: 1.05rem; color: var(--text-main); line-height: 1.3; }
 .article-nav .next { text-align: right; }
 
 footer {
@@ -221,8 +219,15 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 <canvas id="waveCanvas"></canvas>
 
@@ -321,7 +326,7 @@ footer a:hover { color: rgba(255,255,255,0.9); }
   <div style="background:linear-gradient(135deg,rgba(123,74,58,0.07),rgba(74,122,106,0.07));border:1px solid rgba(123,74,58,0.18);border-radius:18px;padding:28px 32px;margin:36px 0;text-align:center;backdrop-filter:blur(10px);position:relative;overflow:hidden;">
     <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(123,74,58,0.45),transparent);"></div>
     <div style="font-size:1.5rem;margin-bottom:10px;">✦</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--text-main);line-height:1.3;margin-bottom:8px;">
+    <p style="font-family:'Young Serif',serif;font-size:1.35rem;font-weight:400;color:var(--text-main);line-height:1.3;margin-bottom:8px;">
       Et si tes affirmations étaient écrites <em style="font-style:italic;color:var(--brown)">avec tes propres mots</em> ?
     </p>
     <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:20px;">
@@ -385,7 +390,7 @@ footer a:hover { color: rgba(255,255,255,0.9); }
   <div style="background:rgba(255,255,255,0.70);border:1px solid rgba(123,74,58,0.22);border-radius:20px;padding:36px 40px;backdrop-filter:blur(10px);box-shadow:0 4px 32px rgba(123,74,58,0.07);position:relative;overflow:hidden;">
     <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(123,74,58,0.5),transparent);"></div>
     <div style="font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#7B4A3A;margin-bottom:14px;text-align:center;">📖 Guide gratuit</div>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:400;line-height:1.3;color:#3A2820;margin-bottom:14px;text-align:center;">
+    <p style="font-family:'Young Serif',serif;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:400;line-height:1.3;color:#3A2820;margin-bottom:14px;text-align:center;">
       Tu veux apprendre à écrire des affirmations <em style="color:#7B4A3A;">qui te ressemblent</em> ?
     </p>
     <p style="font-size:15px;line-height:1.75;color:#6A5A52;font-weight:300;margin-bottom:24px;text-align:center;">
@@ -478,5 +483,10 @@ footer a:hover { color: rgba(255,255,255,0.9); }
 })();
 </script>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>

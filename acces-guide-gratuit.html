@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fréquence Positive — Accès au guide gratuit</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +27,7 @@
   }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     background: var(--green-bg);
     color: var(--text);
     min-height: 100vh;
@@ -109,7 +108,7 @@
   .hero-badge span { font-size: 14px; }
 
   .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(2rem, 5.5vw, 3.6rem);
     font-weight: 300;
     line-height: 1.13;
@@ -170,7 +169,7 @@
   }
   .video-placeholder .play-icon svg { fill: white; width: 26px; height: 26px; margin-left: 4px; }
   .video-placeholder p {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 1.1rem;
     color: var(--text-muted);
     font-style: italic;
@@ -201,7 +200,7 @@
   }
 
   .section h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: clamp(1.6rem, 4vw, 2.4rem);
     font-weight: 300;
     line-height: 1.2;
@@ -284,7 +283,7 @@
   }
 
   .form-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 1.65rem;
     font-weight: 300;
     color: #3D1F16;
@@ -322,7 +321,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     font-size: 14px;
     color: var(--text);
     background: rgba(255,255,255,0.65);
@@ -342,7 +341,7 @@
     background: linear-gradient(135deg, #5c3317 0%, #7b4a3a 60%, #a0622a 100%);
     border: 1.5px solid var(--brown);
     color: #f5e6c8;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: Figtree, system-ui, sans-serif;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -395,7 +394,7 @@
   }
 
   .proof-number {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Young Serif', serif;
     font-size: 2.2rem;
     font-weight: 300;
     color: var(--brown);
@@ -429,8 +428,15 @@
     .hero { padding: 52px 20px 44px; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fp-compat.css">
 </head>
 <body>
+<header class="barre"><div class="in">
+  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
+  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+</div></header>
 
 <!-- ── HERO ── -->
 <section class="hero">
@@ -516,12 +522,12 @@
 
     <!-- Formulaire Brevo -->
     <div id="sib-form-container" class="sib-form-container">
-      <div id="error-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;font-family:'DM Sans',sans-serif;color:#661d1d;background-color:#ffeded;border-radius:8px;border-color:#ff4949;max-width:100%;display:none;">
+      <div id="error-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;font-family:Figtree,sans-serif;color:#661d1d;background-color:#ffeded;border-radius:8px;border-color:#ff4949;max-width:100%;display:none;">
         <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
           <span>Nous n'avons pas pu confirmer votre inscription.</span>
         </div>
       </div>
-      <div id="success-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;font-family:'DM Sans',sans-serif;color:#085229;background-color:#e7faf0;border-radius:8px;border-color:#13ce66;max-width:100%;display:none;">
+      <div id="success-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;font-family:Figtree,sans-serif;color:#085229;background-color:#e7faf0;border-radius:8px;border-color:#13ce66;max-width:100%;display:none;">
         <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
           <span>Votre inscription est confirmée.</span>
         </div>
@@ -530,19 +536,19 @@
         <form id="sib-form" method="POST" action="https://dfeaf120.sibforms.com/serve/MUIFAFIcxeCDhbAReRLQ69molxmLcCu_37FpH32XkKApkMGaWhotTqeqgGcjHanafiiXGRFt86v7DJGh4TRoXom3Gyejdddf4ZJnxlKnYRIdtRpRFd5_fxSEjGjZrHG1tNNzdR2Oj6daZV7xoUq5orP8qZ6JFDIBfVRH_476wistbA8-pPs8k3ER4vPXEQ66vsbhxVuza1AoDa0psg==" data-type="subscription">
 
           <div class="field">
-            <label class="entry__label" for="PRENOM" style="font-size:12.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);font-family:'DM Sans',sans-serif;">Ton prénom <span style="color:var(--brown)">*</span></label>
+            <label class="entry__label" for="PRENOM" style="font-size:12.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);font-family:Figtree,sans-serif;">Ton prénom <span style="color:var(--brown)">*</span></label>
             <div class="entry__field">
               <input class="input text-input" maxlength="200" type="text" id="PRENOM" name="PRENOM" autocomplete="given-name" placeholder="Marie, Lucas, Amina…" data-required="true" required />
             </div>
-            <label class="entry__error entry__error--primary" style="font-size:13px;font-family:'DM Sans',sans-serif;color:#661d1d;"></label>
+            <label class="entry__error entry__error--primary" style="font-size:13px;font-family:Figtree,sans-serif;color:#661d1d;"></label>
           </div>
 
           <div class="field">
-            <label class="entry__label" for="EMAIL" style="font-size:12.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);font-family:'DM Sans',sans-serif;">Ton adresse e-mail <span style="color:var(--brown)">*</span></label>
+            <label class="entry__label" for="EMAIL" style="font-size:12.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);font-family:Figtree,sans-serif;">Ton adresse e-mail <span style="color:var(--brown)">*</span></label>
             <div class="entry__field">
               <input class="input text-input" type="text" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="toi@email.com" data-required="true" required />
             </div>
-            <label class="entry__error entry__error--primary" style="font-size:13px;font-family:'DM Sans',sans-serif;color:#661d1d;"></label>
+            <label class="entry__error entry__error--primary" style="font-size:13px;font-family:Figtree,sans-serif;color:#661d1d;"></label>
           </div>
 
           <div class="field" style="margin-bottom:8px;">
@@ -587,7 +593,7 @@
 <section class="proof-section">
   <div class="proof-grid">
     <div class="proof-card">
-      <div class="proof-number">+20K</div>
+      <div class="proof-number">37 000</div>
       <div class="proof-label">abonnés sur la chaîne principale</div>
     </div>
     <div class="proof-card">
@@ -609,5 +615,10 @@
   </p>
 </footer>
 
+<footer class="pied"><div class="in">
+  <p>Fréquence Positive propose des outils de bien-être. Ils ne remplacent pas un professionnel de santé. En cas de grande détresse, le 3114 répond gratuitement, jour et nuit.</p>
+  <nav aria-label="Bas de page"><a href="/faq.html">Questions</a><a href="https://www.youtube.com/@FREQUENCE.POSITIVE">YouTube</a><a href="/blog.html">Blog</a><a href="/cgv.html">CGV</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:hello@frequence-positive.fr">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('.ouvre a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script>
 </body>
 </html>
