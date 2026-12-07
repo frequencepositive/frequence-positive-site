@@ -10,48 +10,95 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--encre:#33241d;--doux:#6d5b50;--creme:#fbf7f0;--sauge2:#2f5a4c;--brun:#7b4a3a;--or:#f3c98b}
+:root{--encre:#33241d;--doux:#6d5b50;--aube:#fbdcc3;--creme:#fbf7f0;--menthe:#e6f1eb;--sauge2:#2f5a4c;--brun:#7b4a3a;--or:#f3c98b;--trait:rgba(51,36,29,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--encre);background:linear-gradient(#fbdcc3,#fbe9d8 40%,var(--creme));min-height:100vh}
-h1{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;font-size:clamp(2rem,5vw,2.8rem);text-wrap:balance}
-.boite{max-width:640px;margin:0 auto;padding:46px 22px 60px;text-align:center}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:'Young Serif',serif;margin-bottom:34px}.logo img{width:32px;height:32px}
-.couv{width:150px;margin:0 auto 26px;border-radius:3px;box-shadow:0 22px 40px -16px rgba(51,36,29,.6)}
-p{color:var(--doux);margin:14px auto;max-width:30em}
-.grand{display:block;background:var(--sauge2);color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:18px 26px;border-radius:16px;margin:26px auto 12px;max-width:380px}
-.grand:hover{background:#234439}
-.petits{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.petits a{background:#fff;border:1.5px solid rgba(47,90,76,.3);color:var(--sauge2);text-decoration:none;font-weight:600;padding:11px 16px;border-radius:12px;font-size:.95rem}
-.carte{background:#fff;border-radius:18px;padding:20px 22px;margin-top:28px;text-align:left;box-shadow:0 16px 36px -22px rgba(123,74,58,.5)}
-.carte b{color:var(--encre)}.carte p{margin:6px 0;max-width:none}
-.attente{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid rgba(47,90,76,.25);border-top-color:var(--sauge2);animation:t 1s linear infinite;margin-top:20px}
+img{display:block;max-width:100%}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--encre);background:var(--creme);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+.in{max-width:1060px;margin:0 auto;padding:0 24px}
+.barre{background:rgba(251,220,195,.9)}
+.barre .in{display:flex;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Young Serif',serif;font-size:18px}.logo img{width:34px;height:34px}
+
+.haut{background:linear-gradient(#fbdcc3,#fbe9d8 60%,var(--creme));padding:50px 0 70px;overflow:hidden}
+.haut .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+.scene{position:relative;display:grid;place-items:center;min-height:400px}
+.scene::before{content:"";position:absolute;width:340px;aspect-ratio:1;border-radius:50%;background:#fdd795;opacity:.6}
+.couv{position:relative;width:220px;border-radius:3px;transform:rotate(-5deg);box-shadow:-2px 0 0 #e2d5bb,0 30px 50px -18px rgba(51,36,29,.6)}
+.kiwi{position:absolute;width:150px;right:4%;bottom:-6px;animation:saute 1.6s ease-in-out infinite}
+@keyframes saute{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px) rotate(-3deg)}}
+.recu{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem;color:var(--sauge2);box-shadow:0 6px 18px -8px rgba(47,90,76,.45);margin-bottom:18px}
+.recu i{width:20px;height:20px;border-radius:50%;background:var(--sauge2);color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
+h1{font-size:clamp(2.1rem,4.4vw,3.2rem);letter-spacing:-.015em}
+.chapo{color:var(--doux);font-size:1.1rem;margin:16px 0 26px;max-width:30em}
+.grand{display:inline-flex;align-items:center;gap:10px;background:var(--sauge2);color:#fff;text-decoration:none;font-weight:700;font-size:1.12rem;padding:18px 30px;border-radius:16px;box-shadow:0 16px 30px -14px rgba(47,90,76,.7);transition:background .2s,transform .2s}
+.grand:hover{background:#234439;transform:translateY(-2px)}
+.aussi{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-weight:600;font-size:.97rem}
+.aussi a{color:var(--sauge2);text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+.suite{padding:64px 0 30px}
+.suite h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:22px}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.carte .ico{width:46px;height:46px;border-radius:14px;background:var(--menthe);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.carte h3{font-size:1.2rem;margin-bottom:8px}.carte p{color:var(--doux);font-size:.97rem}
+.carte a{margin-top:auto;padding-top:14px;font-weight:600;color:var(--sauge2);text-underline-offset:5px}
+.mail{margin:26px 0 70px;background:var(--aube);border-radius:20px;padding:20px 24px;display:flex;gap:16px;align-items:center}
+.mail .ico{font-size:26px}.mail p{color:var(--doux);font-size:.97rem}.mail b{color:var(--encre)}
+
+.attente{display:grid;place-items:center;min-height:70vh;text-align:center;padding:30px}
+.rond{width:34px;height:34px;border-radius:50%;border:3px solid rgba(47,90,76,.25);border-top-color:var(--sauge2);animation:t 1s linear infinite;margin:18px auto 0}
 @keyframes t{to{transform:rotate(360deg)}}
-.cache{display:none}
+.cache{display:none!important}
+.pied{background:var(--encre);color:#e8dccf;padding:34px 0;font-size:.92rem}.pied p{opacity:.8}
+
+@media(max-width:820px){
+  .haut{padding:26px 0 46px}.haut .in{grid-template-columns:1fr;gap:10px;text-align:center}
+  .scene{min-height:300px}.scene::before{width:250px}.couv{width:160px}.kiwi{width:110px;right:12%}
+  .chapo{margin-left:auto;margin-right:auto}.aussi{justify-content:center}.grand{width:100%;justify-content:center}
+  .cartes{grid-template-columns:1fr}.mail{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.kiwi,.rond{animation:none}}
 </style>
 </head>
 <body>
-<div class="boite">
-  <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
-  <img class="couv" src="/livre/couverture.jpg" alt="Tes affirmations positives, autrement">
+<header class="barre"><div class="in"><a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a></div></header>
 
-  <div id="charge"><h1>Merci&nbsp;!</h1><p>Nous préparons votre livre…</p><span class="attente" aria-hidden="true"></span></div>
+<div id="charge" class="attente"><div><h1>Merci&nbsp;!</h1><p class="chapo" style="margin:12px auto 0">Nous préparons votre livre…</p><div class="rond" aria-hidden="true"></div></div></div>
 
-  <div id="pret" class="cache">
-    <h1>Merci<span id="prenom"></span>&nbsp;! Votre livre vous attend</h1>
-    <p>Vous pouvez le lire tout de suite. Nous venons aussi de vous l’envoyer par e-mail (<span id="mail"></span>), avec votre lien personnel, pour toujours.</p>
-    <a class="grand" id="lire" href="#">📖 Ouvrir mon livre</a>
-    <div class="petits"><a id="epub" href="#">⬇ EPUB (liseuse)</a><a id="pdf" href="#">⬇ PDF</a><a href="/livre/cahier" target="_blank" rel="noopener">✎ Mon cahier d’exercices</a></div>
-    <div class="carte">
-      <p><b>Sur ordinateur</b>, le livre s’ouvre en double page, et ses pages se tournent. <b>Sur téléphone</b>, le texte s’adapte à votre écran.</p>
-      <p><b>Pas de mail ?</b> Regardez dans vos spams ou dans l’onglet « Promotions », et ajoutez hello@frequence-positive.fr à vos contacts.</p>
+<main id="pret" class="cache">
+  <section class="haut"><div class="in">
+    <div class="scene">
+      <img class="couv" src="/livre/couverture.jpg" alt="Tes affirmations positives, autrement">
+      <img class="kiwi" src="/livre/img/kiwi-joie.webp" alt="Kiwi, le panda de Fréquence Positive, qui saute de joie">
     </div>
-  </div>
+    <div>
+      <p class="recu"><i>✓</i>Paiement reçu</p>
+      <h1>Merci<span id="prenom"></span>&nbsp;! Votre livre vous attend</h1>
+      <p class="chapo">Vous pouvez le lire tout de suite. Nous venons aussi de vous l’envoyer par e-mail, avec votre lien personnel, pour le retrouver quand vous voulez.</p>
+      <a class="grand" id="lire" href="#">📖 Ouvrir mon livre</a>
+      <div class="aussi"><a id="epub" href="#">Télécharger l’EPUB</a><a id="pdf" href="#">Télécharger le PDF</a></div>
+    </div>
+  </div></section>
 
-  <div id="souci" class="cache">
-    <h1>Votre paiement est bien reçu</h1>
-    <p id="souci-txt">Votre livre met un peu plus de temps que prévu à se préparer. Rechargez cette page dans une minute. Si rien ne change, écrivez-nous à <a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a> : nous vous l’envoyons tout de suite.</p>
-  </div>
-</div>
+  <section class="suite"><div class="in">
+    <h2>Pour bien commencer</h2>
+    <div class="cartes">
+      <div class="carte"><div class="ico">📖</div><h3>Lisez à votre rythme</h3><p>Sur ordinateur, le livre s’ouvre en double page et ses pages se tournent. Sur téléphone, le texte s’adapte à votre écran. Votre page est gardée d’une fois sur l’autre.</p></div>
+      <div class="carte"><div class="ico">✎</div><h3>Votre cahier d’exercices</h3><p>Tous les exercices du livre, à remplir en ligne ou à imprimer. C’est avec eux que vous écrirez vos propres phrases.</p><a href="/livre/cahier" target="_blank" rel="noopener">Ouvrir mon cahier →</a></div>
+      <div class="carte"><div class="ico">🎧</div><h3>Cinq séances audio</h3><p>À la fin de plusieurs chapitres, un bouton ouvre une séance d’une dizaine de minutes. Installez-vous au calme, jamais en conduisant.</p></div>
+    </div>
+    <div class="mail"><div class="ico">📬</div><p><b>Votre e-mail est parti à <span id="mail"></span>.</b> Vous ne le voyez pas ? Regardez dans vos spams ou dans l’onglet « Promotions », et ajoutez hello@frequence-positive.fr à vos contacts.</p></div>
+  </div></section>
+</main>
+
+<div id="souci" class="attente cache"><div>
+  <h1>Votre paiement est bien reçu</h1>
+  <p class="chapo" id="souci-txt" style="margin:14px auto 0">Votre livre met un peu plus de temps que prévu à se préparer. Rechargez cette page dans une minute. Si rien ne change, écrivez-nous à <a href="mailto:hello@frequence-positive.fr">hello@frequence-positive.fr</a> : nous vous l’envoyons tout de suite.</p>
+</div></div>
+
+<footer class="pied"><div class="in"><p>Une question ? Écrivez-nous à hello@frequence-positive.fr. Ce livre est un outil de bien-être : il ne remplace pas un professionnel de santé.</p></div></footer>
 <script>
 const $ = id => document.getElementById(id);
 const sid = new URLSearchParams(location.search).get('session_id');
