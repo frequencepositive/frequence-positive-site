@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-B9Z4S5HD8J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-B9Z4S5HD8J');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Politique de confidentialité de Fréquence Positive — comment nous utilisons et protégeons vos données personnelles.">
@@ -74,6 +66,7 @@ footer a:hover{color:white;}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/fp-compat.css">
+<script src="/js/consentement.js" defer></script>
 </head>
 <body>
 <header class="barre"><div class="in">
@@ -167,9 +160,10 @@ footer a:hover{color:white;}
     <p>Vous pouvez également introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" target="_blank">www.cnil.fr</a></p>
   </div>
 
-  <div class="legal-section">
+  <div class="legal-section" id="cookies">
     <h2>7. Cookies</h2>
-    <p>Ce site utilise Google Analytics pour mesurer la fréquentation et comprendre comment le site est utilisé. Cet outil dépose des cookies de mesure d'audience sur votre navigateur. Vous pouvez à tout moment refuser ou supprimer ces cookies via les réglages de votre navigateur. Pour en savoir plus sur la manière dont Google traite ces données, consultez la politique de confidentialité de Google : <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>.</p>
+    <p>Ce site utilise Google Analytics pour mesurer la fréquentation et comprendre quelles pages sont utiles. Cet outil dépose des cookies de mesure d'audience, <strong>seulement si vous l'acceptez</strong> : à votre première visite, un bandeau vous demande votre accord. Si vous refusez, aucun cookie Google Analytics n'est déposé, et le site fonctionne exactement de la même façon.</p>
+    <p>Votre choix est gardé 6 mois dans votre navigateur, puis nous vous le redemandons. Vous pouvez le changer à tout moment : <button type="button" data-cookies style="font:inherit;font-weight:600;color:#2f5a4c;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">modifier mon choix</button>. Pour en savoir plus sur la manière dont Google traite ces données, consultez la politique de confidentialité de Google : policies.google.com/privacy.</p>
     <p>Des cookies techniques strictement nécessaires au fonctionnement du site (par exemple pour le paiement via Stripe) peuvent également être utilisés.</p>
   </div>
 
