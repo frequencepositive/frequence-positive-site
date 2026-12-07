@@ -49,3 +49,6 @@ header.barre,footer.pied{align-self:stretch!important;width:100%!important;max-w
 
 /* Page de confirmation : plus de grand mandala flou en fond (Denis, 03/12/2026) */
 .main-content{background:none!important;padding-top:56px!important}
+
+/* Téléphone : pas de place pour le bouton du menu (Denis, 07/12/2026) ; le grand bouton de la page et le Menu suffisent */
+@media(max-width:560px){.barre .menu .btn,.barre .menu .btn-menu{display:none}}

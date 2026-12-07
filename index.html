@@ -239,6 +239,9 @@ blockquote footer b{display:block;color:var(--encre);font-weight:600;font-size:.
 @media(max-width:560px){.mots{grid-template-columns:1fr}}
 @media(max-width:480px){.in{padding:0 20px}.menu .btn{padding:9px 14px;font-size:14.5px}.logo{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Téléphone : pas de place pour le bouton du menu (Denis, 07/12/2026) ; le grand bouton de la page et le Menu suffisent */
+@media(max-width:560px){.barre .menu .btn,.barre .menu .btn-menu{display:none}}
 </style>
 </head>
 <body>
