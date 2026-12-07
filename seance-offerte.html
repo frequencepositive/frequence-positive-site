@@ -35,6 +35,13 @@
   .piege{position:absolute;left:-9999px}
   .etape-titre{font-family:'Young Serif',serif;font-weight:600;font-size:1.35rem;color:#3D1F16;margin-bottom:8px}
   .etapes{padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:#2c2c2c}
+  /* Captures de l'application (Denis, 07/12/2026) : on les fait défiler du doigt */
+  .captures{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 16px;margin:0 -20px;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+  .captures figure{flex:0 0 46%;max-width:200px;scroll-snap-align:center;margin:0}
+  .captures img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid #2F3A36;box-shadow:0 8px 20px rgba(61,31,22,.18);background:#fff}
+  .captures figcaption{font-size:13.5px;color:#6A5A52;margin-top:8px;line-height:1.35}
+  .glisser{font-size:12.5px;color:#9A8A80;margin-top:2px}
+  @media (min-width:600px){.captures figure{flex-basis:31%}}
   [hidden]{display:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +52,7 @@
 <body>
 <header class="barre"><div class="in">
   <a class="logo" href="/"><img src="/images/accueil/logo.png" alt="">Fréquence Positive</a>
-  <nav class="menu" aria-label="Menu"><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a class="btn-menu" href="/#application">Essayer l'appli</a><details class="ouvre"><summary>Menu</summary><div><a href="/">Accueil</a><a href="/#application">L'application</a><a href="/#livre">Le livre</a><a href="/#mesure">Séance sur mesure</a><a href="/faq.html">Questions</a></div></details></nav>
+  <nav class="menu" aria-label="Menu"><!-- Plus de liens vers le reste du site sur cette page (Denis, 07/12/2026) --><a class="btn-menu" href="https://play.google.com/store/apps/details?id=fr.frequencepositive.appli">Essayer l'appli</a></nav>
 </div></header>
 <main>
   <a class="marque" href="/">Fréquence Positive</a>
@@ -96,6 +103,16 @@
     <div class="suite">
       <!-- À publier seulement quand l'appli est visible sur Google Play (Denis, 30/11/2026) -->
       <h2>La suite est dans l'application</h2>
+      <!-- Captures de l'application, puis le texte et le bouton (Denis, 07/12/2026) -->
+      <p class="glisser">Faites glisser pour voir les écrans →</p>
+      <div class="captures">
+        <figure><img src="/images/appli/capture-1-accueil.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Dites comment vous vous sentez : Kiwi vous propose une séance"><figcaption>Dites comment vous vous sentez : Kiwi vous propose une séance</figcaption></figure>
+        <figure><img src="/images/appli/capture-2-seance.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Des séances de 5 ou 10 minutes, avec la voix de Max ou de Sandra"><figcaption>Des séances de 5 ou 10 minutes, avec la voix de Max ou de Sandra</figcaption></figure>
+        <figure><img src="/images/appli/capture-4-mavoix.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Enregistrez vos propres affirmations, avec votre voix"><figcaption>Enregistrez vos propres affirmations, avec votre voix</figcaption></figure>
+        <figure><img src="/images/appli/capture-5-reveil.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Un réveil en douceur, avec votre séance du matin"><figcaption>Un réveil en douceur, avec votre séance du matin</figcaption></figure>
+        <figure><img src="/images/appli/capture-6-sons.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Des musiques et des sons de nature pour accompagner vos séances"><figcaption>Des musiques et des sons de nature pour accompagner vos séances</figcaption></figure>
+        <figure><img src="/images/appli/capture-3-kiwi.webp" width="420" height="813" loading="lazy" alt="Capture de l'application : Kiwi, notre petit panda, vous accompagne"><figcaption>Kiwi, notre petit panda, vous accompagne</figcaption></figure>
+      </div>
       <p>Des séances pour chaque moment, avec la voix de Max ou la vôtre. Disponible sur Google Play ; la version iPhone viendra ensuite.</p>
       <a class="btn" style="margin-top:14px" href="https://play.google.com/store/apps/details?id=fr.frequencepositive.appli">Essayer l'application 7 jours</a>
       <p class="petit">Essai gratuit de 7 jours, puis 3,99 € par mois ou 29,90 € par an (prix de lancement). Annulable à tout moment dans Google Play.</p>
