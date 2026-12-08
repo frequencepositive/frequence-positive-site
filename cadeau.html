@@ -75,22 +75,22 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
 <main id="page">
   <button class="paquet" id="paquet" type="button" aria-label="Ouvrir le cadeau">
     <img src="/emails/noel-paquet.jpg" alt="Un paquet cadeau rouge avec un ruban doré">
-    <span class="invite">🎁 Touchez pour ouvrir</span>
+    <span class="invite" id="invite">🎁 Touchez pour ouvrir</span>
   </button>
   <div class="contenu">
     <h1 id="titre"></h1>
     <p class="de">De la part de <b id="de"></b></p>
     <div class="polaroid" id="polaroid" hidden><img id="photo" alt=""><span id="photo-nom"></span></div>
     <div class="mot" id="mot" hidden><p class="t">Son petit mot</p><p class="m" id="mot-texte"></p><p class="s" id="mot-sig"></p></div>
-    <p class="texte"><span class="de-nom"></span> vous offre <strong>une séance d'affirmations écrite pour vous</strong> : des phrases choisies pour vous, avec votre prénom, portées par la voix de <span id="voix"></span> et une musique douce.</p>
-    <p class="texte"><strong>Dans votre cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que vous le souhaitez :</p>
-    <p class="v">🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, vos affirmations, puis un dernier souffle.</p>
-    <p class="v">🔁 <strong>La boucle</strong> : vos affirmations seules, pendant une trentaine de minutes.</p>
-    <p class="v">🎶 <strong>La musique seule</strong>, sans voix, pour vos moments calmes.</p>
-    <div class="cadre" id="cadre"><h2>🎁 Votre cadeau</h2><div class="fichiers" id="fichiers"></div><p>À écouter au calme, avec un casque si vous en avez un.</p></div>
-    <div class="garder">📥 <b>Pensez à enregistrer vos séances</b> sur votre téléphone ou votre ordinateur, dès aujourd'hui : touchez «&nbsp;Télécharger&nbsp;» à côté de chaque fichier. <b>Nous les gardons seulement un mois.</b> Une fois enregistrées, elles sont à vous, pour toujours.</div>
+    <p class="texte" id="tx1"><span class="de-nom"></span> vous offre <strong>une séance d'affirmations écrite pour vous</strong> : des phrases choisies pour vous, avec votre prénom, portées par la voix de <span id="voix"></span> et une musique douce.</p>
+    <p class="texte" id="tx2"><strong>Dans votre cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que vous le souhaitez :</p>
+    <p class="v" id="v1">🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, vos affirmations, puis un dernier souffle.</p>
+    <p class="v" id="v2">🔁 <strong>La boucle</strong> : vos affirmations seules, pendant une trentaine de minutes.</p>
+    <p class="v" id="v3">🎶 <strong>La musique seule</strong>, sans voix, pour vos moments calmes.</p>
+    <div class="cadre" id="cadre"><h2 id="h2c">🎁 Votre cadeau</h2><div class="fichiers" id="fichiers"></div><p id="casque">À écouter au calme, avec un casque si vous en avez un.</p></div>
+    <div class="garder" id="garder">📥 <b>Pensez à enregistrer vos séances</b> sur votre téléphone ou votre ordinateur, dès aujourd'hui : touchez «&nbsp;Télécharger&nbsp;» à côté de chaque fichier. <b>Nous les gardons seulement un mois.</b> Une fois enregistrées, elles sont à vous, pour toujours.</div>
     <p class="flocons">❄ 🎄 ❄</p>
-    <p class="texte">Nous vous souhaitons un très joyeux Noël, et une belle écoute.</p>
+    <p class="texte" id="tx3">Nous vous souhaitons un très joyeux Noël, et une belle écoute.</p>
     <div class="sig"><img src="/emails/kiwi-signature.png" alt="Kiwi"><span>Avec beaucoup de gratitude,<br><strong>L'équipe Fréquence Positive</strong></span></div>
   </div>
 </main>
@@ -107,6 +107,12 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
   // Ordre voulu par Denis (04/12/2026) : vidéo, audio, boucle, musique seule
   const FICHIERS = [['vi', '🎬', 'La séance complète', 'En vidéo'], ['a', '🎧', 'La séance complète', 'En audio'],
     ['b', '🔁', 'La boucle', 'Vos affirmations seules, environ 30 minutes'], ['i', '🎶', 'La musique seule', 'Sans voix, pour vos moments calmes'], ['l', '📁', 'Toute votre séance', 'Les fichiers de votre cadeau']];
+  // Facultatif (Denis, 08/12/2026) : d.q = qui offre, en toutes lettres (« Ton frère Marc ») ; d.t = 1 pour tutoyer
+  const TU = d && d.t;
+  if (TU) {
+    FICHIERS[2][3] = 'Tes affirmations seules, environ 30 minutes'; FICHIERS[3][3] = 'Sans voix, pour tes moments calmes';
+    FICHIERS[4][2] = 'Toute ta séance'; FICHIERS[4][3] = 'Les fichiers de ton cadeau';
+  }
   const https = (v) => typeof v === 'string' && /^https:\/\//.test(v);
   const liste = d ? FICHIERS.filter(([k]) => https(d[k])) : [];
   if (!d || !d.p || !liste.length) {
@@ -114,10 +120,23 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
     return;
   }
   const t = (id, v) => { document.getElementById(id).textContent = v; };
-  t('titre', d.p + ', un cadeau vous attend 🎁');
-  t('de', d.d || '');
+  t('titre', d.p + (TU ? ', un cadeau t\'attend 🎁' : ', un cadeau vous attend 🎁'));
+  const QUI = typeof d.q === 'string' && d.q ? d.q : '';
+  t('de', QUI ? QUI.charAt(0).toLowerCase() + QUI.slice(1) : (d.d || ''));
+  if (TU) {
+    const h = (id, v) => { document.getElementById(id).innerHTML = v; };
+    t('invite', '🎁 Touche pour ouvrir');
+    h('tx1', '<span class="de-nom"></span> t\'offre <strong>une séance d\'affirmations écrite pour toi</strong> : des phrases choisies pour toi, avec ton prénom, portées par la voix de <span id="voix"></span> et une musique douce.');
+    h('tx2', '<strong>Dans ton cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que tu le souhaites :');
+    h('v1', '🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, tes affirmations, puis un dernier souffle.');
+    h('v2', '🔁 <strong>La boucle</strong> : tes affirmations seules, pendant une trentaine de minutes.');
+    h('v3', '🎶 <strong>La musique seule</strong>, sans voix, pour tes moments calmes.');
+    t('h2c', '🎁 Ton cadeau'); t('casque', 'À écouter au calme, avec un casque si tu en as un.');
+    h('garder', '📥 <b>Pense à enregistrer tes séances</b> sur ton téléphone ou ton ordinateur, dès aujourd\'hui : touche «&nbsp;Télécharger&nbsp;» à côté de chaque fichier. <b>Nous les gardons seulement un mois.</b> Une fois enregistrées, elles sont à toi, pour toujours.');
+    t('tx3', 'Nous te souhaitons un très joyeux Noël, et une belle écoute.');
+  }
   t('voix', d.v === 'Max' ? 'Max' : 'Sandra');
-  document.querySelectorAll('.de-nom').forEach((e) => { e.textContent = d.d || 'Quelqu\'un qui vous aime'; });
+  document.querySelectorAll('.de-nom').forEach((e) => { e.textContent = QUI || d.d || (TU ? 'Quelqu\'un qui t\'aime' : 'Quelqu\'un qui vous aime'); });
   if (d.m) { document.getElementById('mot').hidden = false; t('mot-texte', '« ' + d.m + ' »'); t('mot-sig', d.d || ''); }
   // Photo de l'acheteur (facultative) : seulement celles du relais photo de Noël 
   if (d.f && (/^https:\/\/fp-sons\.frequence-positive\.workers\.dev\/photo-cadeau\/[a-f0-9]{32}\.jpg$/.test(d.f))) {
@@ -137,7 +156,7 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
     if (k === 'l') dl.remove();   // un dossier entier : on l'ouvre, Drive propose « Tout télécharger »
     box.appendChild(a);
   });
-  document.title = d.p + ', un cadeau pour vous · Fréquence Positive';
+  document.title = d.p + (TU ? ', un cadeau pour toi' : ', un cadeau pour vous') + ' · Fréquence Positive';
   const p = document.getElementById('paquet');
   p.onclick = () => { p.classList.add('ouvert'); p.onclick = null; };
   if (d.o) p.onclick();   // exemples de la page de commande : déjà ouvert

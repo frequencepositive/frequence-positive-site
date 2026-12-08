@@ -81,6 +81,13 @@
   status = 302
   force = true
 
+# Liens courts des cadeaux de Noël, façon A (Denis, 08/12/2026) : frequence-positive.fr/c/<code> -> relais fp-sons (lienCadeau)
+[[redirects]]
+  from = "/c/*"
+  to = "https://fp-sons.frequence-positive.workers.dev/c/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/l/*"
   to = "https://fp-sons.frequence-positive.workers.dev/l/:splat"
