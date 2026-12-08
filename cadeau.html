@@ -126,6 +126,7 @@ h1{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:30px;color:
   if (TU) {
     const h = (id, v) => { document.getElementById(id).innerHTML = v; };
     t('invite', '🎁 Touche pour ouvrir');
+    document.querySelector('#paquet img').src = '/emails/noel-paquet-pour-toi.jpg';
     h('tx1', '<span class="de-nom"></span> t\'offre <strong>une séance d\'affirmations écrite pour toi</strong> : des phrases choisies pour toi, avec ton prénom, portées par la voix de <span id="voix"></span> et une musique douce.');
     h('tx2', '<strong>Dans ton cadeau, trois versions</strong>, à garder et à réécouter aussi souvent que tu le souhaites :');
     h('v1', '🎧 <strong>La séance complète</strong> : un accueil, une respiration guidée, tes affirmations, puis un dernier souffle.');
