@@ -37,6 +37,14 @@ img{display:block;max-width:100%}
 .prevenir .piege{position:absolute;left:-9999px}
 .avant-premiere{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem;color:var(--brun);margin-bottom:18px;box-shadow:0 6px 18px -8px rgba(123,74,58,.4)}.avant-premiere i{width:8px;height:8px;border-radius:50%;background:#e0703f;box-shadow:0 0 0 4px #e0703f33;flex:none}
 .prevenir small{margin-top:14px}
+.papier{margin-top:26px;padding:20px 20px 16px;background:#fff;border-radius:18px;box-shadow:0 8px 24px -14px rgba(47,90,76,.45);position:relative}
+.papier-titre{font-weight:700;color:var(--sauge2);margin-bottom:4px}
+.papier label{display:block;color:var(--doux);font-size:.95rem;margin-bottom:10px}
+.papier .btn{border:0;font:inherit;font-weight:600;cursor:pointer;padding:13px 20px}
+.papier .btn:disabled{opacity:.6;cursor:default}
+.papier small{margin-top:10px!important;font-size:.8rem!important}
+.papier .piege{position:absolute;left:-9999px}
+.papier-ok{font-weight:600;color:var(--sauge2)}
 .klarna-offre{margin:6px 0 10px}.klarna-offre span{display:inline-block;background:#f3e2c4;color:#5A3028;font-weight:700;font-size:.88rem;padding:5px 12px;border-radius:999px}.klarna-offre small{display:block;font-size:.72rem;color:var(--doux);margin-top:4px}
 .btn.bientot{background:transparent;color:var(--sauge2);border:1.5px dashed var(--sauge2);cursor:default}
 .btn:hover{background:#234439}
@@ -314,6 +322,13 @@ blockquote footer b{display:block;color:var(--encre);font-weight:600;font-size:.
       <p class="avant-premiere"><i></i>Disponible maintenant en avant-première, avant la sortie officielle en janvier 2027</p>
       <div class="actions"><a class="btn" href="/l/site-livre">Lire le livre · 4,99&nbsp;€</a><a class="lien" href="/le-livre#extrait">Feuilleter le début</a></div>
       <small>Bientôt sur Amazon, en livre papier et sur Kindle. Ici, vous pouvez le lire dès aujourd’hui.</small>
+      <form class="papier" id="papier" novalidate>
+        <p class="papier-titre">Vous le voulez en papier&nbsp;?</p>
+        <label for="email-papier">Laissez votre adresse&nbsp;: nous vous écrirons le jour où le livre papier sera disponible.</label>
+        <div class="ligne-form"><input type="email" id="email-papier" name="email" autocomplete="email" maxlength="120" placeholder="Votre adresse e-mail" required><button class="btn" type="submit">Me prévenir</button></div>
+        <input type="text" name="piege" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
+        <small id="papier-msg" role="status">Un seul mail, le jour de la sortie du livre papier. Votre adresse ne servira qu’à ça&nbsp;: pas de newsletter, pas de publicité, aucun autre mail. <a href="/confidentialite.html">Confidentialité</a></small>
+      </form>
     </div></div>
 </div></section>
 
@@ -384,6 +399,21 @@ document.getElementById('lettre').addEventListener('submit', async (e) => {
     m.textContent = 'C’est noté, merci ! À très vite dans votre boîte mail.';
   } catch { m.textContent = 'L’envoi n’a pas marché. Vérifiez votre adresse, puis réessayez.'; }
   b.disabled = false;
+});
+</script>
+<script>
+/* Livre papier : adresse -> liste Brevo 37 seulement (fonction livre-papier-prevenir). Denis, 15/12/2026. */
+document.getElementById('papier').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, b = f.querySelector('button'), m = document.getElementById('papier-msg');
+  const email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { f.email.focus(); m.textContent = 'Vérifiez votre adresse e-mail.'; return; }
+  b.disabled = true;
+  try {
+    const r = await fetch('/.netlify/functions/livre-papier-prevenir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, piege: f.piege.value }) });
+    if (!r.ok) throw new Error(r.status);
+    f.innerHTML = '<p class="papier-ok">C’est noté, merci&nbsp;! Vous recevrez un seul mail, le jour où le livre papier sera disponible.</p>';
+  } catch { m.textContent = 'Petit souci d’envoi. Vérifiez votre adresse, puis réessayez.'; b.disabled = false; }
 });
 </script>
 </body>
